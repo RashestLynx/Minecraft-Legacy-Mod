@@ -1,0 +1,67 @@
+size 10 6 7
+origin 0 0 0
+foundation cobblestone
+steps 6 7 8
+villagers 7 1 1
+key . air
+key # oak_log
+key = oak_planks
+key % glass_pane
+key & cobblestone
+key * oak_stairs[facing=west]
+key + oak_fence
+key o oak_stairs[facing=north]
+key x oak_pressure_plate
+key X furnace[facing=south]
+key O lava
+key H smooth_stone_slab
+key T iron_bars
+key L smooth_stone_slab[type=double]
+layer
+|&&&&&&&&&&
+|&&&&&&&&&&
+|&&&&&&&&&&
+|&&&&&&&&&&
+|&&&&&&&&&&
+|&&&&&&&&&&
+|&&&&&&&&&&
+layer
+|#==#.+...+
+|=.......H.
+|=..=......
+|=...==&...
+|=*+...&&&&
+|==o...&OO&
+|#=====&&&&
+layer
+|#==#.+...+
+|=.........
+|%..=......
+|=...==X...
+|%.x...&..T
+|=.....&..T
+|#=%=%=&&&&
+layer
+|#==#.+...+
+|=..=......
+|=..=......
+|=...==X...
+|=.....&&&&
+|=.....&&&&
+|#=====&&&&
+layer
+|#&&#&&&&&&
+|&&&&&&&&&&
+|&&&&&&&&&&
+|&&&&&&&&&&
+|&&&&&&&&&&
+|&&&&&&&&&&
+|#&&&&&&&&&
+layer
+|LLLLLLLLLL
+|L........L
+|L........L
+|L........L
+|L........L
+|L........L
+|LLLLLLLLLL

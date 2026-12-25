@@ -1,0 +1,99 @@
+size 9 9 6
+origin 0 0 -1
+foundation cobblestone
+steps 1
+villagers 2 2 1
+key . air
+key # bookshelf
+key = oak_planks
+key % cobblestone
+key & oak_stairs[facing=north]
+key * oak_fence
+key + oak_pressure_plate
+key o crafting_table
+key x oak_stairs[facing=east]
+key X oak_stairs[facing=south]
+key O glass_pane
+key H oak_door[facing=north,half=upper]
+key T oak_door[facing=north,half=lower]
+layer
+|         
+|%%%%%%%%%
+|%%%%%%%%%
+|%%%%%%%%%
+|%%%%%%%%%
+|%%%%%%%%%
+|%%%%%%%%%
+|         
+layer
+|         
+|%T%%%%%%%
+|%......o%
+|%.......%
+|%...*.*x%
+|%..&&&&=%
+|%%%%%%%%%
+|         
+layer
+|         
+|%H==OOO=%
+|=.......=
+|O.......O
+|O...+.+.O
+|=.......=
+|%=OO=OO=%
+|         
+layer
+|         
+|%===OOO=%
+|=.......=
+|O.......O
+|O.......O
+|=#######=
+|%=======%
+|         
+layer
+|         
+|%=======%
+|=========
+|=.......=
+|=.......=
+|=========
+|%=======%
+|         
+layer
+|&&&&&&&&&
+|%%%%%%%%%
+|%%%%%%%%%
+|%%%%%%%%%
+|%%%%%%%%%
+|%%%%%%%%%
+|%%%%%%%%%
+|XXXXXXXXX
+layer
+|         
+|&&&&&&&&&
+|%%%%%%%%%
+|%%%%%%%%%
+|%%%%%%%%%
+|%%%%%%%%%
+|XXXXXXXXX
+|         
+layer
+|         
+|         
+|&&&&&&&&&
+|%%%%%%%%%
+|%%%%%%%%%
+|XXXXXXXXX
+|         
+|         
+layer
+|         
+|         
+|         
+|&&&&&&&&&
+|XXXXXXXXX
+|         
+|         
+|         

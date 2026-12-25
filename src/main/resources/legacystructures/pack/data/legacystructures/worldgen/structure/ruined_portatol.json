@@ -1,0 +1,6 @@
+{
+  "type": "legacystructures:ruined_portatol",
+  "biomes": "#legacystructures:has_structure/ruined_portatol",
+  "spawn_overrides": {},
+  "step": "surface_structures"
+}

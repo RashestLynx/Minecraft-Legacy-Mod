@@ -1,0 +1,11 @@
+{
+  "placement": {
+    "type": "legacystructures:beta_mineshafts"
+  },
+  "structures": [
+    {
+      "structure": "legacystructures:plank_mineshaft",
+      "weight": 1
+    }
+  ]
+}

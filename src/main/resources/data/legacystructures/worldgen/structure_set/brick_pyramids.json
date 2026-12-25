@@ -1,0 +1,11 @@
+{
+  "placement": {
+    "type": "legacystructures:infdev_pyramids"
+  },
+  "structures": [
+    {
+      "structure": "legacystructures:brick_pyramid",
+      "weight": 1
+    }
+  ]
+}

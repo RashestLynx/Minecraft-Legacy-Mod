@@ -1,0 +1,14 @@
+{
+  "placement": {
+    "type": "minecraft:random_spread",
+    "spacing": 28,
+    "separation": 8,
+    "salt": 31415926
+  },
+  "structures": [
+    {
+      "structure": "legacystructures:ruined_portatol",
+      "weight": 1
+    }
+  ]
+}

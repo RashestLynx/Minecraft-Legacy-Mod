@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "idi",
+    "idi",
+    "idi"
+  ],
+  "key": {
+    "i": "minecraft:iron_ingot",
+    "d": "minecraft:diamond"
+  },
+  "result": {
+    "id": "legacystructures:nether_reactor_core"
+  }
+}

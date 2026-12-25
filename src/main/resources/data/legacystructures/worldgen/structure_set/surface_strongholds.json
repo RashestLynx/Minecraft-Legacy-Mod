@@ -1,0 +1,12 @@
+{
+  "placement": {
+    "type": "legacystructures:beta_strongholds",
+    "preferred_biomes": "#legacystructures:surface_stronghold_biased_to"
+  },
+  "structures": [
+    {
+      "structure": "legacystructures:surface_stronghold",
+      "weight": 1
+    }
+  ]
+}

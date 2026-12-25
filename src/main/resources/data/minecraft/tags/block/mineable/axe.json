@@ -1,0 +1,17 @@
+{
+  "values": [
+    "legacystructures:potato_planks",
+    "legacystructures:potato_stem",
+    "legacystructures:potato_fence",
+    "legacystructures:potato_fence_gate",
+    "legacystructures:potato_door",
+    "legacystructures:potato_trapdoor",
+    "legacystructures:potato_pressure_plate",
+    "legacystructures:potato_button",
+    "legacystructures:potato_pedicule",
+    "legacystructures:potato_stairs",
+    "legacystructures:potato_slab",
+    "legacystructures:book_box",
+    "legacystructures:strong_roots"
+  ]
+}
