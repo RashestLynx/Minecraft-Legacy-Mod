@@ -1,3 +1,8 @@
 .gradle/
 build/
 run/
+__pycache__/
+# Made from Minecraft's own files
+bedrock/generated/
+bedrock/generated_free/
+bedrock/export/

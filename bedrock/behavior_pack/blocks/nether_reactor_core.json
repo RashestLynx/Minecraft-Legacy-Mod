@@ -1,0 +1,28 @@
+{
+  "format_version": "1.21.90",
+  "minecraft:block": {
+    "description": {
+      "identifier": "legacystructures:nether_reactor_core",
+      "menu_category": {"category": "items"},
+      "states": {"legacystructures:phase": [0, 1, 2]}
+    },
+    "components": {
+      "minecraft:display_name": "tile.netherreactor.name",
+      "minecraft:destructible_by_mining": {"seconds_to_destroy": 1.5},
+      "minecraft:destructible_by_explosion": {"explosion_resistance": 6},
+      "minecraft:geometry": "minecraft:geometry.full_block",
+      "minecraft:material_instances": {"*": {"texture": "legacystructures_reactor_0"}},
+      "legacystructures:nether_reactor": {}
+    },
+    "permutations": [
+      {
+        "condition": "q.block_state('legacystructures:phase') == 1",
+        "components": {"minecraft:material_instances": {"*": {"texture": "legacystructures_reactor_1"}}}
+      },
+      {
+        "condition": "q.block_state('legacystructures:phase') == 2",
+        "components": {"minecraft:material_instances": {"*": {"texture": "legacystructures_reactor_2"}}}
+      }
+    ]
+  }
+}

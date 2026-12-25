@@ -1,0 +1,9 @@
+{
+  "resource_pack_name": "legacystructures",
+  "texture_name": "atlas.terrain",
+  "texture_data": {
+    "legacystructures_reactor_0": {"textures": "textures/blocks/reactor_core_stage_0"},
+    "legacystructures_reactor_1": {"textures": "textures/blocks/reactor_core_stage_1"},
+    "legacystructures_reactor_2": {"textures": "textures/blocks/reactor_core_stage_2"}
+  }
+}
