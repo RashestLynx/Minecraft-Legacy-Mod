@@ -7,9 +7,10 @@ Brings back structures Mojang removed or changed. For Minecraft Java Edition (Fa
 | Edition | Download | For |
 |---|---|---|
 | **Java** | **[legacy-structures-1.1.0.jar](https://github.com/RashestLynx/Minecraft-Legacy-Mod/raw/main/downloads/legacy-structures-1.1.0.jar)** | Minecraft 26.4.1 with [Fabric Loader](https://fabricmc.net/use/installer/) and [Fabric API](https://modrinth.com/mod/fabric-api) |
-| **Bedrock** | **[legacy-structures-bedrock-1.0.0.mcaddon](https://github.com/RashestLynx/Minecraft-Legacy-Mod/raw/main/downloads/legacy-structures-bedrock-1.0.0.mcaddon)** | Minecraft 1.26.70 or newer |
+| **Bedrock** | **[legacy-structures-bedrock-full-1.0.0.mcaddon](https://github.com/RashestLynx/Minecraft-Legacy-Mod/raw/main/downloads/legacy-structures-bedrock-full-1.0.0.mcaddon)** | Minecraft 1.26.70 or newer |
 
-The Bedrock download does not have the structures marked with * [below](#what-generates), see [Bedrock Edition](#bedrock-edition).
+The Bedrock download has every structure of the Java version. There is also a
+[smaller one without Mojang's own files](https://github.com/RashestLynx/Minecraft-Legacy-Mod/raw/main/downloads/legacy-structures-bedrock-1.0.0.mcaddon). Install only one of the two.
 
 ## Bedrock Edition
 
@@ -23,8 +24,9 @@ Open the `.mcaddon` file with Minecraft, then turn on "Legacy Structures" under 
 - The positions follow the same rules and the same maths as in the Java version. Bedrock Edition's own structures keep their places, so
   an old village can stand near a new one.
 - Fortresses, mineshafts, surface strongholds and villages are picked from ready-made layouts (6 to 48 of each).
-- The Java version gets Mojang's original files from Mojang when it first starts. An add-on can not do that, so the download here
-  leaves out the structures marked with *, except the lunar base, and the quartz fossils. The blocks of the lunar base and the Easter egg dimensions have simple textures.
+- The structures marked with * [below](#what-generates), except the lunar base, and the quartz fossils are converted from Mojang's original
+  files, and so are most textures of the added blocks. The Java version downloads those files from Mojang when it first starts. An add-on
+  can not do that, so the full download contains them. They belong to Mojang. The smaller download leaves these structures out and uses simple textures.
 - There is no settings file.
 
 `bedrock/README.md` explains how the add-on is made.
