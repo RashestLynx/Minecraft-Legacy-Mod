@@ -165,7 +165,9 @@ export function travel(player, destination) {
     return arrive(player, overworld, () => isLoaded(overworld, x, z), at(x + 0.5, 200, z + 0.5), () => at(x + 0.5, groundAt(overworld, x, z), z + 0.5));
   }
   const { arrival: [x, y, z], turned } = PLACES[destination], dimension = world.getDimension(ID + destination);
-  return arrive(player, dimension, () => buildReturn(dimension), at(x, y, z), () => at(x, y, z), turned);
+  // The way back can stand before the floor does, and most of these places have nothing below the floor.
+  const isReady = () => buildReturn(dimension) && dimension.getBlock(at(Math.floor(x), y - 1, Math.floor(z)))?.isAir === false;
+  return arrive(player, dimension, isReady, at(x, y, z), () => at(x, y, z), turned);
 }
 
 /** Holds a player at a place until the ground there exists. */

@@ -61,6 +61,8 @@ def kinds():
 KINDS = kinds()
 SPECIAL = {"ant": "ant", "book_box": "facing", "neither_portal": "portal", "copper_spleaves": "falling", "peelgrass_block": "snowy", "poison_farmland": "farmland",
            "strong_roots": "roots", "frying_table": "frying_table", "potato_stem": "pillar", "potato_pedicule": "pillar"}
+# Gray textures that get the color of the biome, like the leaves of other trees.
+BIOME_TINT = {"potato_leaves": "default_foliage"}
 CUTOUT = ("spleaves", "leaves", "roots", "pedicule", "door", "pedestal", "frying_table")
 SOUNDS = {"potato_": "wood", "terredepomme": "gravel", "gravtater": "gravel", "peelgrass": "grass", "poison_path": "grass", "poison_farmland": "gravel", "lime_": "moss_block",
           "leaves": "grass", "copper_": "grass", "book_box": "wood", "neither": "glass", "roots": "wood", "fruit": "nether_wart"}
@@ -163,7 +165,7 @@ class Generator:
                 shown = {"minecraft:geometry": identifier}
                 materials = {k: self.texture(v, tint) for k, v in materials.items()}
                 materials["*"] = next(iter(materials.values()))
-            shown["minecraft:material_instances"] = {k: {"texture": v, "render_method": method, **({} if method == "opaque" else {"ambient_occlusion": 0.0, "face_dimming": method != "blend"})}
+            shown["minecraft:material_instances"] = {k: {"texture": v, "render_method": method, **({} if method == "opaque" else {"ambient_occlusion": 0.0, "face_dimming": method != "blend"}), **({"tint_method": BIOME_TINT[name]} if name in BIOME_TINT else {})}
                                                      for k, v in materials.items()}
             boxes = [{"origin": [8 - e[1][0], e[0][1], e[0][2] - 8], "size": [e[1][i] - e[0][i] for i in range(3)]} for e in elements if not e[3] and all(e[1][i] > e[0][i] for i in range(3))]
             return shown, boxes

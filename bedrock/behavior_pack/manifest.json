@@ -4,15 +4,15 @@
     "name": "Legacy Structures",
     "description": "Brings back the structures that Mojang removed.",
     "uuid": "2dc67d64-bb3b-4d08-9e37-8c1261c2f48a",
-    "version": [1, 0, 0],
+    "version": [1, 0, 1],
     "min_engine_version": [1, 26, 70]
   },
   "modules": [
-    {"type": "data", "uuid": "9c9c88cb-8b32-42c4-b48a-d9d073a2da8f", "version": [1, 0, 0]},
-    {"type": "script", "language": "javascript", "entry": "scripts/main.js", "uuid": "b8ce7959-4edf-4003-a7a5-9ceab6bcd5c3", "version": [1, 0, 0]}
+    {"type": "data", "uuid": "9c9c88cb-8b32-42c4-b48a-d9d073a2da8f", "version": [1, 0, 1]},
+    {"type": "script", "language": "javascript", "entry": "scripts/main.js", "uuid": "b8ce7959-4edf-4003-a7a5-9ceab6bcd5c3", "version": [1, 0, 1]}
   ],
   "dependencies": [
     {"module_name": "@minecraft/server", "version": "2.12.0"},
-    {"uuid": "8e86f0ad-f9f6-47bd-942d-471a9d482b63", "version": [1, 0, 0]}
+    {"uuid": "8e86f0ad-f9f6-47bd-942d-471a9d482b63", "version": [1, 0, 1]}
   ]
 }

@@ -6,11 +6,11 @@ Brings back structures Mojang removed or changed. For Minecraft Java Edition (Fa
 
 | Edition | Download | For |
 |---|---|---|
-| **Java** | **[legacy-structures-1.1.0.jar](https://github.com/RashestLynx/Minecraft-Legacy-Mod/raw/main/downloads/legacy-structures-1.1.0.jar)** | Minecraft 26.4.1 with [Fabric Loader](https://fabricmc.net/use/installer/) and [Fabric API](https://modrinth.com/mod/fabric-api) |
-| **Bedrock** | **[legacy-structures-bedrock-full-1.0.0.mcaddon](https://github.com/RashestLynx/Minecraft-Legacy-Mod/raw/main/downloads/legacy-structures-bedrock-full-1.0.0.mcaddon)** | Minecraft 1.26.70 or newer |
+| **Java** | **[legacy-structures-1.1.1.jar](https://github.com/RashestLynx/Minecraft-Legacy-Mod/raw/main/downloads/legacy-structures-1.1.1.jar)** | Minecraft 26.4.1 with [Fabric Loader](https://fabricmc.net/use/installer/) and [Fabric API](https://modrinth.com/mod/fabric-api) |
+| **Bedrock** | **[legacy-structures-bedrock-full-1.0.1.mcaddon](https://github.com/RashestLynx/Minecraft-Legacy-Mod/raw/main/downloads/legacy-structures-bedrock-full-1.0.1.mcaddon)** | Minecraft 1.26.70 or newer |
 
 The Bedrock download has every structure of the Java version. There is also a
-[smaller one without Mojang's own files](https://github.com/RashestLynx/Minecraft-Legacy-Mod/raw/main/downloads/legacy-structures-bedrock-1.0.0.mcaddon). Install only one of the two.
+[smaller one without Mojang's own files](https://github.com/RashestLynx/Minecraft-Legacy-Mod/raw/main/downloads/legacy-structures-bedrock-1.0.1.mcaddon). Install only one of the two.
 
 ## Bedrock Edition
 
