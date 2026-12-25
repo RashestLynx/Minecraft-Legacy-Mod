@@ -2,6 +2,14 @@
 
 A Fabric mod for Minecraft 26.4 that brings back structures Mojang removed or changed.
 
+## Download
+
+**[Download Legacy Structures 1.1.0 (jar)](https://github.com/RashestLynx/Minecraft-Legacy-Mod/raw/main/downloads/legacy-structures-1.1.0.jar)** for Minecraft 26.4.1
+
+You also need [Fabric Loader](https://fabricmc.net/use/installer/) and [Fabric API](https://modrinth.com/mod/fabric-api).
+
+## Install
+
 **Needs:** Fabric Loader 0.20 or newer, Fabric API, Java 25. Put the jar in `mods` on the client and on the server.
 
 On the first start the mod gets about 460 original files from Mojang's own download server (piston-data.mojang.com) and
