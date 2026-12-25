@@ -1,0 +1,18 @@
+{
+  "placement": {
+    "type": "minecraft:random_spread",
+    "spacing": 56,
+    "separation": 20,
+    "salt": 20250401
+  },
+  "structures": [
+    {
+      "structure": "legacystructures:mine_exit",
+      "weight": 1
+    },
+    {
+      "structure": "legacystructures:mine_start",
+      "weight": 1
+    }
+  ]
+}

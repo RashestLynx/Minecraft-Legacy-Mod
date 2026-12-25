@@ -1,0 +1,8 @@
+{
+  "type": "legacystructures:last_page",
+  "generator": {
+    "type": "legacystructures:legacy",
+    "kind": "last_page",
+    "biome": "minecraft:the_void"
+  }
+}

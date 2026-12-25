@@ -1,0 +1,27 @@
+{
+  "values": [
+    "legacystructures:nether_reactor_core",
+    "legacystructures:glowing_obsidian",
+    "legacystructures:ant",
+    "legacystructures:baked_potato_bricks",
+    "legacystructures:baked_potato_brick_wall",
+    "legacystructures:charred_baked_potato_bricks",
+    "legacystructures:expired_baked_potato_bricks",
+    "legacystructures:potone",
+    "legacystructures:potone_wall",
+    "legacystructures:taterstone",
+    "legacystructures:taterstone_wall",
+    "legacystructures:pedestal",
+    "legacystructures:frying_table",
+    "legacystructures:baked_potato_brick_stairs",
+    "legacystructures:baked_potato_brick_slab",
+    "legacystructures:charred_baked_potato_brick_stairs",
+    "legacystructures:charred_baked_potato_brick_slab",
+    "legacystructures:expired_baked_potato_brick_stairs",
+    "legacystructures:expired_baked_potato_brick_slab",
+    "legacystructures:potone_stairs",
+    "legacystructures:potone_slab",
+    "legacystructures:taterstone_stairs",
+    "legacystructures:taterstone_slab"
+  ]
+}

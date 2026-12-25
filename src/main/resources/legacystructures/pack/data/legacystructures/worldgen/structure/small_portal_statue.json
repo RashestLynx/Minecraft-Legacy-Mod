@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:jigsaw",
+  "biomes": "#legacystructures:has_structure/small_portal_statue",
+  "spawn_overrides": {},
+  "step": "underground_decoration",
+  "start_pool": "legacystructures:small_portal_statue",
+  "size": 1,
+  "max_distance_from_center": 40,
+  "start_height": {
+    "type": "minecraft:uniform",
+    "min_inclusive": {
+      "absolute": -44
+    },
+    "max_inclusive": {
+      "absolute": -20
+    }
+  },
+  "use_expansion_hack": false,
+  "terrain_adaptation": "beard_box"
+}

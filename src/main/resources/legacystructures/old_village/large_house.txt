@@ -1,0 +1,108 @@
+size 9 7 12
+origin 0 0 -1
+foundation cobblestone
+steps 2
+villagers 4 2 2
+key . air
+key # oak_planks
+key = wall_torch[facing=north]
+key % cobblestone
+key & oak_log
+key * glass_pane
+key + oak_stairs[facing=east]
+key o oak_stairs[facing=west]
+key x oak_door[facing=north,half=lower]
+key X oak_door[facing=north,half=upper]
+key O oak_stairs[facing=north]
+key H oak_stairs[facing=south]
+layer
+| ...     
+|%%%%%%%%%
+|%#######%
+|%#######%
+|%#######%
+|%#######%
+|%%%#####%
+|  %#####%
+|  %#####%
+|  %#####%
+|  %#####%
+|  %%%%%%%
+layer
+| ...     
+|%%x%%%%%%
+|%.......%
+|%.......%
+|%.......%
+|%.......%
+|%%%     %
+|  %.....%
+|  %.....%
+|  %.....%
+|  %.....%
+|  %%%%%%%
+layer
+| ...     
+|%#X#&*&#%
+|&.......&
+|*.......*
+|*.......*
+|&.......&
+|%##     #
+|  &.....&
+|  *.....*
+|  *.....*
+|  &.....&
+|  %%%%%%%
+layer
+|OOOOOOOOO
+|%#######%
+|%.=.....%
+|%.......%
+|%.......%
+|%.......%
+|%##     %
+|H#%.....%
+| +%.....%
+| +%.....%
+| +%.....%
+| +%%%%%%%
+layer
+|         
+|OOOOOOOOO
+|#########
+|#......##
+|#......##
+|####...##
+|HH##   #o
+|  +#...#o
+|  +#...#o
+|  +#...#o
+|  +#...#o
+|  +#&*&#o
+layer
+|         
+|         
+|OOOOOOOOO
+|#########
+|#########
+|HHH## ##H
+|   +# #o 
+|   +# #o 
+|   +# #o 
+|   +# #o 
+|   +# #o 
+|   +###o 
+layer
+|         
+|         
+|         
+|OOOOOOOOO
+|HHHH###HH
+|    +#o  
+|    +#o  
+|    +#o  
+|    +#o  
+|    +#o  
+|    +#o  
+|    +#o  

@@ -1,0 +1,25 @@
+size 3 4 2
+origin 0 0 -1
+key . air
+key # wall_torch[facing=west]
+key = oak_fence
+key % black_wool
+key & wall_torch[facing=north]
+key * wall_torch[facing=east]
+key + wall_torch[facing=south]
+layer
+|   
+|.=.
+|...
+layer
+|   
+|.=.
+|...
+layer
+|   
+|.=.
+|...
+layer
+| + 
+|#%*
+|.&.

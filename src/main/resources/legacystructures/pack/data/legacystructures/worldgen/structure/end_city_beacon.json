@@ -1,0 +1,7 @@
+{
+  "type": "legacystructures:legacy_end_city",
+  "biomes": "#minecraft:has_structure/end_city",
+  "spawn_overrides": {},
+  "step": "surface_structures",
+  "ship": "beacon"
+}

@@ -1,0 +1,6 @@
+{
+  "type": "legacystructures:old_village",
+  "biomes": "#legacystructures:has_structure/old_village",
+  "spawn_overrides": {},
+  "step": "surface_structures"
+}

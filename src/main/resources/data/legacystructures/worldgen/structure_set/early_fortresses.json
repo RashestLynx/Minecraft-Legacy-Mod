@@ -1,0 +1,11 @@
+{
+  "placement": {
+    "type": "legacystructures:old_fortresses"
+  },
+  "structures": [
+    {
+      "structure": "legacystructures:early_fortress",
+      "weight": 1
+    }
+  ]
+}

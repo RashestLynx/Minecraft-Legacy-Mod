@@ -1,0 +1,6 @@
+{
+  "type": "legacystructures:surface_stronghold",
+  "biomes": "#legacystructures:has_structure/surface_stronghold",
+  "spawn_overrides": {},
+  "step": "surface_structures"
+}

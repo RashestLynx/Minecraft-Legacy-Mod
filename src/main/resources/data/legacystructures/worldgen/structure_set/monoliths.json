@@ -1,0 +1,11 @@
+{
+  "placement": {
+    "type": "legacystructures:infdev_monoliths"
+  },
+  "structures": [
+    {
+      "structure": "legacystructures:monolith",
+      "weight": 1
+    }
+  ]
+}

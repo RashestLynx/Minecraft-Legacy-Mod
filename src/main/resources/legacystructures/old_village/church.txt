@@ -1,0 +1,139 @@
+size 5 12 9
+origin 0 0 0
+foundation cobblestone
+steps 2
+villagers 2 2 1
+key . air
+key # cobblestone_stairs[facing=north]
+key = cobblestone
+key % cobblestone_stairs[facing=west]
+key & ladder[facing=west]
+key * cobblestone_stairs[facing=east]
+key + ladder[facing=south]
+key o oak_door[facing=north,half=lower]
+key x oak_door[facing=north,half=upper]
+key X glass_pane
+key O wall_torch[facing=south]
+key H wall_torch[facing=east]
+key T wall_torch[facing=west]
+key L wall_torch[facing=north]
+layer
+| === 
+| === 
+| === 
+| === 
+|=====
+|=====
+|=====
+|=====
+| === 
+layer
+| =o= 
+|=...=
+|=...=
+|=..&=
+|=...=
+|=#.#=
+|==#==
+|=====
+| === 
+layer
+| =x= 
+|=...=
+|X...X
+|=..&=
+|=...=
+|=...=
+|=...=
+|=%.*=
+| === 
+layer
+| === 
+|=...=
+|X...X
+|=..&=
+|=...=
+|=...=
+|X...X
+|=...=
+| =X= 
+layer
+|=====
+|=====
+|=====
+|===+=
+|=====
+|= L =
+|=H T=
+|= O =
+| === 
+layer
+| === 
+|=...=
+|=...=
+|=..+=
+| === 
+| === 
+| === 
+| === 
+|     
+layer
+| =X= 
+|=...=
+|X...X
+|=..+=
+| =X= 
+|     
+|     
+|     
+|     
+layer
+| =X= 
+|=...=
+|X...X
+|=..+=
+| =X= 
+|     
+|     
+|     
+|     
+layer
+| === 
+|=...=
+|=...=
+|=..+=
+| === 
+|     
+|     
+|     
+|     
+layer
+|=====
+|=====
+|=====
+|===+=
+|=====
+|     
+|     
+|     
+|     
+layer
+| === 
+|=   =
+|=   =
+|=   =
+| === 
+|     
+|     
+|     
+|     
+layer
+|  =  
+|     
+|=   =
+|     
+|  =  
+|     
+|     
+|     
+|     

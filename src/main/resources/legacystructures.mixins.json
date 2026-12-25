@@ -1,0 +1,15 @@
+{
+  "required": true,
+  "package": "legacystructures.mixin",
+  "compatibilityLevel": "JAVA_25",
+  "mixins": [
+    "NetherPortalBlockMixin",
+    "PackRepositoryMixin",
+    "PortalRoomMixin",
+    "PressurePlateMixin",
+    "StructureStateMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

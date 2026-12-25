@@ -1,0 +1,14 @@
+{
+  "placement": {
+    "type": "minecraft:random_spread",
+    "spacing": 24,
+    "separation": 5,
+    "salt": 123456789
+  },
+  "structures": [
+    {
+      "structure": "legacystructures:colosseum",
+      "weight": 1
+    }
+  ]
+}

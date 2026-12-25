@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "phase=ready": {
+      "model": "legacystructures:block/nether_reactor_core"
+    },
+    "phase=active": {
+      "model": "legacystructures:block/nether_reactor_core_active"
+    },
+    "phase=finished": {
+      "model": "legacystructures:block/nether_reactor_core_finished"
+    }
+  }
+}

@@ -1,0 +1,51 @@
+size 4 6 5
+origin 0 0 0
+foundation cobblestone
+steps 1
+villagers 1 2 1
+key . air
+key # oak_planks
+key = oak_log
+key % oak_fence
+key & oak_pressure_plate
+key * glass_pane
+key + cobblestone
+key o dirt
+key x oak_door[facing=north,half=lower]
+key X oak_door[facing=north,half=upper]
+layer
+|++++
+|+oo+
+|+oo+
+|+oo+
+|++++
+layer
+|=x#=
+|#..#
+|#..#
+|#.%#
+|=##=
+layer
+|=X#=
+|#..#
+|*..*
+|#.&#
+|=##=
+layer
+|=##=
+|#..#
+|#..#
+|#..#
+|=##=
+layer
+| == 
+|====
+|====
+|====
+| ==.
+layer
+|    
+| ...
+| ...
+| ...
+| ...

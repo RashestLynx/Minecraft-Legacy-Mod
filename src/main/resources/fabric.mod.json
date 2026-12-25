@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "id": "legacystructures",
+  "version": "${version}",
+  "name": "Legacy Structures",
+  "description": "Brings back the structures Mojang removed or changed: Infdev brick pyramids and obsidian walls, the starting house, monoliths, TESTIFICATE villages, the Nether Spire, April Fools builds and more.",
+  "license": "MIT",
+  "environment": "*",
+  "entrypoints": {
+    "main": [
+      "legacystructures.LegacyStructures"
+    ],
+    "client": [
+      "legacystructures.LegacyStructuresClient"
+    ]
+  },
+  "depends": {
+    "fabricloader": ">=0.20.0",
+    "minecraft": "~26.4",
+    "java": ">=25",
+    "fabric-api": "*"
+  },
+  "mixins": [
+    "legacystructures.mixins.json"
+  ]
+}
