@@ -4,10 +4,10 @@
     "name": "Legacy Structures Resources",
     "description": "Names and textures for Legacy Structures.",
     "uuid": "8e86f0ad-f9f6-47bd-942d-471a9d482b63",
-    "version": [1, 0, 0],
+    "version": [1, 0, 1],
     "min_engine_version": [1, 26, 70]
   },
   "modules": [
-    {"type": "resources", "uuid": "d5a56912-21bc-45d8-a146-fe98703dcf2b", "version": [1, 0, 0]}
+    {"type": "resources", "uuid": "d5a56912-21bc-45d8-a146-fe98703dcf2b", "version": [1, 0, 1]}
   ]
 }
