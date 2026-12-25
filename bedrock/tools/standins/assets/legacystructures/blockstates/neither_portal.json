@@ -1,0 +1,11 @@
+{
+  "variants": {
+    "axis=x": {
+      "model": "legacystructures:block/neither_portal"
+    },
+    "axis=z": {
+      "model": "legacystructures:block/neither_portal",
+      "y": 90
+    }
+  }
+}

@@ -1,21 +1,42 @@
 # Legacy Structures
 
-A Fabric mod for Minecraft 26.4 that brings back structures Mojang removed or changed.
+Brings back structures Mojang removed or changed. For Minecraft Java Edition (Fabric) and Bedrock Edition.
 
 ## Download
 
-**[Download Legacy Structures 1.1.0 (jar)](https://github.com/RashestLynx/Minecraft-Legacy-Mod/raw/main/downloads/legacy-structures-1.1.0.jar)** for Minecraft 26.4.1
+| Edition | Download | For |
+|---|---|---|
+| **Java** | **[legacy-structures-1.1.0.jar](https://github.com/RashestLynx/Minecraft-Legacy-Mod/raw/main/downloads/legacy-structures-1.1.0.jar)** | Minecraft 26.4.1 with [Fabric Loader](https://fabricmc.net/use/installer/) and [Fabric API](https://modrinth.com/mod/fabric-api) |
+| **Bedrock** | **[legacy-structures-bedrock-1.0.0.mcaddon](https://github.com/RashestLynx/Minecraft-Legacy-Mod/raw/main/downloads/legacy-structures-bedrock-1.0.0.mcaddon)** | Minecraft 1.26.70 or newer |
 
-You also need [Fabric Loader](https://fabricmc.net/use/installer/) and [Fabric API](https://modrinth.com/mod/fabric-api).
+The Bedrock download does not have the structures marked with * [below](#what-generates), see [Bedrock Edition](#bedrock-edition).
 
-## Install
+## Bedrock Edition
+
+Open the `.mcaddon` file with Minecraft, then turn on "Legacy Structures" under Behavior Packs when you create a world. No experiments are needed.
+
+- **New worlds only.** In a world that already exists nothing is built until you run `/legacystructures:generate true`, because
+  structures could end up on top of your buildings.
+- `/legacystructures:locate <name>` finds the nearest one, `/legacystructures:place <name>` builds one where you stand. Both need cheats.
+  `brick_pyramid` and `monolith` can only be located.
+- Structures appear in chunks near a player a moment after the chunks load, so sometimes you can see them being built.
+- The positions follow the same rules and the same maths as in the Java version. Bedrock Edition's own structures keep their places, so
+  an old village can stand near a new one.
+- Fortresses, mineshafts, surface strongholds and villages are picked from ready-made layouts (6 to 48 of each).
+- The Java version gets Mojang's original files from Mojang when it first starts. An add-on can not do that, so the download here
+  leaves out the structures marked with *, except the lunar base, and the quartz fossils. The blocks of the lunar base and the Easter egg dimensions have simple textures.
+- There is no settings file.
+
+`bedrock/README.md` explains how the add-on is made.
+
+## Java Edition
 
 **Needs:** Fabric Loader 0.20 or newer, Fabric API, Java 25. Put the jar in `mods` on the client and on the server.
 
 On the first start the mod gets about 460 original files from Mojang's own download server (piston-data.mojang.com) and
 converts them. The jar itself does not contain any of them. They end up in `legacystructures_originals` in the game folder.
 
-## Build
+### Build
 
 `./gradlew build` with Java 25. The jar is written to `build/libs`.
 
@@ -23,7 +44,7 @@ converts them. The jar itself does not contain any of them. They end up in `lega
 
 ## What generates
 
-| Structure | From | Name for `/locate structure` and `/place structure` |
+| Structure | From | Name for `/locate structure` and `/place structure` (Java) |
 |---|---|---|
 | Starting house, with its chests | January/February 2010 | at the spawn of new worlds |
 | Obsidian walls along X=0 and Z=0 | Infdev 20100227 | – |
@@ -78,7 +99,7 @@ theirs is made up. The same goes for the quartz fossils, which use the rule of n
 
 Because the original rules know nothing about today's structures, some can overlap each other.
 
-## Settings
+## Settings (Java)
 
 `config/legacystructures.json`: `startingHouse` (`mossy_cobblestone`, `planks`, `none`), `startingHouseChests`, `obsidianWalls`,
 `glassPillars`, `monsterHouses`, `lunarBases`, `downloadOriginals`, and `disabledStructures`, a list that accepts

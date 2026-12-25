@@ -1,0 +1,9 @@
+{
+  "schemaVersion": 1,
+  "id": "legacystructures_exporter",
+  "version": "1.0.0",
+  "name": "Legacy Structures Bedrock exporter",
+  "environment": "server",
+  "entrypoints": {"main": ["legacystructures.export.Exporter"]},
+  "depends": {"legacystructures": "*"}
+}
