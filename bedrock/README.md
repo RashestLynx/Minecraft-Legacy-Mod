@@ -13,4 +13,4 @@ empty world, and what they place is converted into Bedrock structures, blocks an
 [GeyserMC/mappings](https://github.com/GeyserMC/mappings) (MIT). Step 2 needs Pillow.
 
 With `none` in place of `legacystructures_originals`, and `generated_free` in step 3, the add-on contains nothing from Mojang's own
-files. That is the version in `downloads`.
+files. Both versions are in `downloads`, the complete one has `full` in its name.
