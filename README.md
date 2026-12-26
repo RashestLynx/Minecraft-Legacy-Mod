@@ -2,6 +2,10 @@
 
 Brings back structures Mojang removed or changed. For Minecraft Java Edition (Fabric) and Bedrock Edition.
 
+[![Watch the Legacy Structures showcase video](https://i.ytimg.com/vi/-NGUos3eMVE/maxresdefault.jpg)](https://www.youtube.com/watch?v=-NGUos3eMVE)
+
+**[Watch the showcase video on YouTube](https://www.youtube.com/watch?v=-NGUos3eMVE)** (1:22, filmed in the Java version)
+
 ## Download
 
 | Edition | Download | For |
