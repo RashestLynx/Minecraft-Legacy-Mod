@@ -1,0 +1,8 @@
+{
+  "type": "legacystructures:isolation",
+  "generator": {
+    "type": "legacystructures:legacy",
+    "kind": "isolation",
+    "biome": "minecraft:the_void"
+  }
+}

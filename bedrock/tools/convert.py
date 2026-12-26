@@ -57,11 +57,14 @@ ITEMS = None
 
 
 def item(stack):
-    name, data = ITEMS.get(stack["id"])
+    name, data = (stack["id"], 0) if stack["id"].startswith(NS) else ITEMS.get(stack["id"])
+    if name == "minecraft:writable_book": data = 0
     result = {"Name": name, "Count": Byte(stack.get("count", 1)), "Damage": Short(data), "WasPickedUp": Byte(0)}
     parts = stack.get("components", {})
     if "minecraft:potion_contents" in parts:
         result["Damage"] = Short(POTIONS[parts["minecraft:potion_contents"]["potion"].split(":")[1]])
+    if "minecraft:writable_book_content" in parts:
+        result["tag"] = {"pages": [{"photoname": "", "text": p["raw"] if isinstance(p, dict) else p} for p in parts["minecraft:writable_book_content"]["pages"]]}
     if "minecraft:written_book_content" in parts:
         book = parts["minecraft:written_book_content"]
         raw = lambda v: v["raw"] if isinstance(v, dict) else v
@@ -69,48 +72,147 @@ def item(stack):
     return result
 
 
+CONTAINERS = {"chest": "Chest", "trapped_chest": "Chest", "oxidized_copper_chest": "Chest", "barrel": "Barrel", "hopper": "Hopper", "brewing_stand": "BrewingStand",
+              "dispenser": "Dispenser", "furnace": "Furnace", "smoker": "Smoker", "blast_furnace": "BlastFurnace"}
+
+
+def loot_path(table):
+    name = table.split(":")[1]
+    path = f"loot_tables/{name}.json"
+    if table == "minecraft:chests/village_weaponsmith": return None
+    if table.startswith("legacystructures:"): return f"loot_tables/chests/legacystructures/{name.split('/')[-1]}.json"
+    # Bedrock Edition has no chests in the houses of fishers.
+    if name.endswith("village_fisher"): return "loot_tables/chests/legacystructures/village_fisher.json"
+    if path not in VANILLA_LOOT: raise ValueError(f"Bedrock Edition does not have {path}")
+    return path
+
+
+def spawner_config(config):
+    """Bedrock Edition has the same trial spawners, only without what the mobs hold in the very first version."""
+    result = {}
+    for key, value in config.items():
+        if key == "spawn_potentials":
+            value = [{"weight": p.get("weight", 1), "data": {"entity": {"id": p["data"]["entity"]["id"]}, **equipment(p["data"].get("equipment"))}} for p in value]
+        elif key == "loot_tables_to_eject": value = [{"weight": p.get("weight", 1), "data": loot_path(p["data"])} for p in value]
+        elif key not in ("ticks_between_spawn", "target_cooldown_length", "spawn_range"): value = float(value)
+        result[key] = value
+    return result
+
+
+def equipment(data):
+    if not data: return {}
+    return {"equipment": {"loot_table": loot_path(data["loot_table"]), "slot_drop_chances": {slot: 0.0 for slot in ("head", "chest", "legs", "feet", "mainhand", "offhand")}}}
+
+
 def block_entity(java, properties, data):
     """The Bedrock block entity for a Java one. Most blocks make their own."""
     data = data or {}
     if java.endswith("_bed"): return {"id": "Bed", "color": Byte(COLORS.index(java[:-4]))}
     if java.startswith("potted_"):
-        plant = {"cactus": ("cactus", {"age": 0}), "dandelion": ("dandelion", {})}[java[7:]]
+        plant = {"cactus": ("cactus", {"age": 0}), "dead_bush": ("deadbush", {}), "spruce_sapling": ("spruce_sapling", {"age_bit": Byte(0)}),
+                 **{flower: (flower, {}) for flower in ("dandelion", "poppy", "cornflower")}}[java[7:]]
         return {"id": "FlowerPot", "PlantBlock": {"name": "minecraft:" + plant[0], "states": plant[1], "version": nbt.BLOCK_VERSION}}
     if java.endswith("_banner"):
         return {"id": "Banner", "Base": 15 - COLORS.index(java.replace("_wall_banner", "").replace("_banner", "")), "Type": 0,
                 "Patterns": [{"Color": 15 - COLORS.index(p["color"]), "Pattern": PATTERNS[p["pattern"].split(":")[1]]} for p in data.get("patterns", [])]}
     if java == "dragon_wall_head": return {"id": "Skull", "SkullType": Byte(5), "Rotation": 0.0, "MouthMoving": Byte(0), "MouthTickCount": 0}
     if java.endswith("sign"):
-        lines = data["front_text"]["messages"]
+        lines = [line if isinstance(line, str) else line.get("text", "") for line in data["front_text"]["messages"]]
         side = lambda text: {"Text": text, "SignTextColor": -16777216, "IgnoreLighting": Byte(0), "HideGlowOutline": Byte(1), "PersistFormatting": Byte(1), "TextOwner": ""}
-        return {"id": "Sign", "FrontText": side("\n".join(lines).rstrip("\n")), "BackText": side(""), "IsWaxed": Byte(0)}
+        return {"id": "HangingSign" if java.endswith("hanging_sign") else "Sign", "FrontText": side("\n".join(lines).rstrip("\n")), "BackText": side(""), "IsWaxed": Byte(0)}
     if java == "spawner": return {"id": "MobSpawner", "EntityIdentifier": data["SpawnData"]["entity"]["id"]}
+    if java == "skeleton_skull": return {"id": "Skull", "SkullType": Byte(0), "Rotation": int(properties["rotation"]) * 22.5, "MouthMoving": Byte(0), "MouthTickCount": 0}
+    if java == "trial_spawner":
+        return {"id": "TrialSpawner", "required_player_range": data.get("required_player_range", 14),
+                **{key: spawner_config(data[key]) for key in ("normal_config", "ominous_config") if key in data}}
+    if java == "vault":
+        config = data.get("config", {})
+        table = config.get("loot_table", "minecraft:chests/trial_chambers/reward")
+        return {"id": "Vault", "config": {"loot_table": loot_path(table), "key_item": item(config.get("key_item", {"id": "minecraft:trial_key"}))}}
+    if java == "decorated_pot":
+        sherds = data.get("sherds", {})
+        result = {"id": "DecoratedPot", "sherds": [sherds.get(side, {}).get("id", "minecraft:brick") for side in ("back", "left", "right", "front")]}
+        return result | ({"LootTable": loot_path(data["LootTable"]), "LootTableSeed": 0} if "LootTable" in data else {})
+    if java.startswith("suspicious_"):
+        result = {"id": "BrushableBlock", "type": "minecraft:" + java, "brush_count": 0, "brush_direction": Byte(6)}
+        return result | ({"LootTable": loot_path(data["LootTable"]), "LootTableSeed": 0} if "LootTable" in data else {})
+    if java == "lectern" and "Book" in data:
+        return {"id": "Lectern", "book": item(data["Book"]), "hasBook": Byte(1), "page": 0, "totalPages": len(item(data["Book"])["tag"]["pages"])}
     if java == "dropper": return {"id": "Dropper", "CustomName": "ACME Self-Building Lunar Base", "Items": []}
-    if java in ("chest", "barrel", "hopper", "brewing_stand"):
-        result = {"id": {"chest": "Chest", "barrel": "Barrel", "hopper": "Hopper", "brewing_stand": "BrewingStand"}[java]}
+    if java in CONTAINERS:
+        if java not in ("chest", "barrel", "hopper", "brewing_stand") and not data.get("Items") and "LootTable" not in data: return None
+        result = {"id": CONTAINERS[java]}
         slot = (lambda s: Byte(0 if s == 3 else 4 if s == 4 else s + 1)) if java == "brewing_stand" else Byte
-        if java == "chest": result |= {"Findable": Byte(0), "isMovable": Byte(1)}
+        if java.endswith("chest"): result |= {"Findable": Byte(0), "isMovable": Byte(1)}
         result["Items"] = [{**item(i), "Slot": slot(i["Slot"])} for i in data.get("Items", [])]
         if "LootTable" in data:
-            result["LootTable"] = "loot_tables/" + data["LootTable"].split(":")[1] + ".json"
-            result["LootTableSeed"] = 0
-            # Bedrock Edition has no chests in the houses of fishers.
-            if result["LootTable"].endswith("village_fisher.json"): result["LootTable"] = "loot_tables/chests/legacystructures/village_fisher.json"
-            elif result["LootTable"] not in VANILLA_LOOT: raise ValueError(f"Bedrock Edition does not have {result['LootTable']}")
+            table = loot_path(data["LootTable"])
+            # The first village drafts asked for a table that never existed, so this chest was always empty.
+            if table: result |= {"LootTable": table, "LootTableSeed": 0}
         return result
     return None
 
 
-FROM_FILES = ("igloo_", "end_city_", "small_portal_statue", "village_potato", "colosseum", "portatol_", "mine_", "quartz_fossil")
+FROM_FILES = ("igloo_", "end_city_", "small_portal_statue", "village_potato", "colosseum", "portatol_", "mine_", "quartz_fossil",
+              "village_", "bastion_", "ancient_city", "warden_arena", "trail_ruins", "trial_chambers", "abandoned_camp", "nether_fossil", "dirty_ice_ball", "space_igloo", "sulfur_spring",
+              "perfection", "llama", "terminal", "isolation", "missing", "content", "hub", "bridges")
+def from_files(name):
+    """The villages of 1.10 to 1.13 were made by code."""
+    return name.startswith(FROM_FILES) and not name.endswith("_1_13")
+
+
+def add_mineshaft_chests(exported):
+    """In the old mineshafts the chests stood on the floor. The mod changes that while the game saves the chunk, which an export never does."""
+    sides = {"north": (0, 1), "south": (0, -1), "west": (1, 0), "east": (-1, 0)}
+    for key, piece in exported.items():
+        if not key.startswith(("old_mineshaft/", "plank_mineshaft/")): continue
+        carts = [e for e in piece.get("entities", []) if e["type"] == "minecraft:chest_minecart"]
+        piece["entities"] = [e for e in piece.get("entities", []) if e not in carts]
+        flat, palette = piece["blocks"], piece["palette"]
+        at = {tuple(flat[i:i + 3]): i + 3 for i in range(0, len(flat), 4)}
+        for cart in carts:
+            x, y, z = (int(v // 1) for v in cart["pos"])
+            # What is not part of the corridor is ground.
+            facing = next((side for side, (dx, dz) in sides.items() if (x + dx, y, z + dz) not in at), "north")
+            state = f"minecraft:chest[facing={facing},type=single,waterlogged=false]"
+            if state not in palette: palette.append(state)
+            if (x, y, z) in at: flat[at[x, y, z]] = palette.index(state)
+            else: flat += [x, y, z, palette.index(state)]
+            piece.setdefault("blockEntities", {})[f"{x},{y},{z}"] = {"id": "minecraft:chest", "LootTable": "legacystructures:chests/old_mineshaft"}
+
+
+def follows_ground(name):
+    """Every part of these stands at its own height."""
+    return name.startswith(("village_", "abandoned_camp")) and not name.endswith("_1_13")
+
+
 STANDINS = Path(__file__).with_name("standins")
 STANDIN_BLOCKS = {"ant": "concrete_red", "book_box": "bookshelf", "copper_spleaves": "copper_grate", "neither_portal": "portal"}
 PLANTABLE = {"poison_farmland": (("wheat", "potatoes", "carrots", "beetroots"), "minecraft:farmland[moisture=7]"),
              "peelgrass_block": (("short_grass", "tall_grass", "poppy", "dandelion", "oxeye_daisy"), "minecraft:grass_block[snowy=false]")}
 
 
+def bridges(originals):
+    """What the originals build where their streets cross water: {name of the structure file: planks}"""
+    result = {}
+    worldgen = Path(originals) / "data/legacystructures/worldgen"
+    for path in worldgen.glob("template_pool/**/*.json"):
+        for element in json.loads(path.read_text(encoding="utf-8"))["elements"]:
+            element = element["element"]
+            if element.get("projection") != "terrain_matching" or not isinstance(element.get("processors"), str): continue
+            file = worldgen / "processor_list" / (element["processors"].split(":")[1] + ".json")
+            if not file.exists(): continue
+            for processor in json.loads(file.read_text(encoding="utf-8"))["processors"]:
+                for rule in processor.get("rules", []):
+                    if rule["location_predicate"].get("block") == "minecraft:water" and rule["input_predicate"]["block"] == "minecraft:dirt_path":
+                        result[element["location"]] = rule["output_state"]
+    return result
+
+
 class Pieces:
-    def __init__(self, exported):
+    def __init__(self, exported, originals=None):
         self.exported, self.index, self.data = exported, {}, []
+        self.originals, self.bridges = originals and Path(originals), bridges(originals) if originals else {}
         self.files, self.blocks, self.block_index, self.bytes = {}, [], {}, 0
 
     def block(self, state):
@@ -138,6 +240,25 @@ class Pieces:
                 result += [x, z, x2, z2, y, block]
         return result
 
+    def bridge(self, file, turn, there):
+        """Where a street has planks over water. Some of its path is grass by chance, but only on land, so this needs the original file."""
+        source = nbt.read_java(self.originals / "data/legacystructures/structure" / (file.split(":")[1] + ".nbt"))
+        width, _, depth = source["size"]
+        turned = {"none": lambda x, z: (x, z), "clockwise_90": lambda x, z: (depth - 1 - z, x), "180": lambda x, z: (width - 1 - x, depth - 1 - z),
+                  "counterclockwise_90": lambda x, z: (z, width - 1 - x)}[turn]
+        cells = []
+        for block in source["blocks"]:
+            state = source["palette"][block["state"]]
+            # The connections between streets turn into path as well.
+            state = state.get("Name") or state["id"]
+            if state == "minecraft:jigsaw": state = block["nbt"]["final_state"]
+            if not re.match("minecraft:(dirt|grass)_path", state): continue
+            x, y, z = block["pos"]
+            x, z = turned(x, z)
+            assert (x, y, z) in there, (file, turn, x, y, z)
+            cells += [x, y, z, 0]
+        return self.columns(cells, [self.bridges[file]])
+
     def add(self, key, whole=False, loose=False):
         """whole: cut along chunk borders. loose: every column follows the ground."""
         if key in self.index: return self.index[key]
@@ -159,11 +280,13 @@ class Pieces:
         frames, entities = {}, []
         for entity in source.get("entities", []):
             name, (x, y, z) = entity["type"].split(":")[1], entity["pos"]
+            # Scripts can make neither of them, and there are only three.
+            if name in ("painting", "item"): continue
             if name.endswith("item_frame"):
                 pos = tuple(int(v // 1) for v in (x, y, z))
                 glow = "glow" in name
                 frames[pos] = (("minecraft:glow_frame" if glow else "minecraft:frame", {"facing_direction": entity["nbt"]["Facing"], "item_frame_map_bit": Byte(0), "item_frame_photo_bit": Byte(0)}),
-                               {"id": "GlowItemFrame" if glow else "ItemFrame", "Item": item(entity["nbt"]["Item"]), "ItemRotation": 0.0, "ItemDropChance": 1.0})
+                               {"id": "GlowItemFrame" if glow else "ItemFrame", **({"Item": item(entity["nbt"]["Item"]), "ItemRotation": 0.0, "ItemDropChance": 1.0} if "Item" in entity["nbt"] else {})})
                 continue
             info = {}
             if "CustomName" in entity["nbt"]: info["name"] = entity["nbt"]["CustomName"]
@@ -176,6 +299,8 @@ class Pieces:
         if loose:
             assert not extra, key
             piece["c"] = self.columns([v for pos, state in blocks.items() for v in (pos[0], pos[1], pos[2], state)], palette)
+            file, turn = key.rsplit("/", 1)
+            if file in self.bridges: piece["b"] = self.bridge(file, turn, set(blocks))
         else:
             tiles = collections.defaultdict(dict)
             for pos, state in blocks.items(): tiles[(pos[0] >> 4, pos[1] >> 5, pos[2] >> 4) if whole else 0][pos] = state
@@ -265,7 +390,7 @@ def layouts(exported, pieces):
                     plan += [[number, cx * 16, 0, cz * 16, 16, 16] for cx, cz, number in pieces.chunks(part["key"])]
                     continue
                 entry = [pieces.add(part["key"], False, loose), x, y, z, *size]
-                if name == "village_potato":
+                if follows_ground(name):
                     if loose: entry[2] = y - GROUND
                     elif "from" in part and part["rigid"] and part["parentRigid"]:
                         fx, fz = part["from"]
@@ -283,7 +408,7 @@ def layouts(exported, pieces):
                 # In front of the entrance, which depends on the rotation.
                 turned = parts[-1]["key"].split("/")[-1].replace("_closed", "")
                 anchor = {"none": [3, 0], "180": [3, 10], "clockwise_90": [8, 5], "counterclockwise_90": [-2, 5]}[turned]
-            elif name.startswith("old_"): anchor = [2, 2]
+            elif name in ("old_village", "old_desert_village") or name.endswith("_1_13"): anchor = [2, 2]
             elif not whole or name.startswith("portatol"): anchor = [(first[0] + first[3]) // 2, (first[2] + first[5]) // 2]
             plans.append({"a": anchor, "b": first, "p": plan})
     return result
@@ -298,7 +423,7 @@ def loot(folders):
     def functions(modifiers):
         result = []
         for m in modifiers if isinstance(modifiers, list) else [modifiers]:
-            what = m["type"].split(":")[1]
+            what = m["type"].split(":")[-1]
             if what == "set_count": result.append({"function": "set_count", "count": number(m["count"])})
             elif what == "enchant_randomly": result.append({"function": "enchant_randomly", "treasure": True})
             elif what == "enchant_with_levels": result.append({"function": "enchant_with_levels", "levels": number(m["levels"]), "treasure": True})
@@ -306,15 +431,17 @@ def loot(folders):
         return result
 
     for folder in folders:
-        for file in sorted(Path(folder).glob("*.json")):
+        for file in sorted(Path(folder).rglob("*.json")):
             pools = []
             for pool in json.loads(file.read_text())["pools"]:
                 entries = []
                 for entry in pool["entries"]:
-                    if entry["type"] == "minecraft:empty":
+                    # Mojang's own files may leave out "minecraft:"
+                    kind = entry["type"].split(":")[-1]
+                    if kind == "empty":
                         entries.append({"type": "empty", "weight": entry.get("weight", 1)})
                         continue
-                    if entry["type"] != "minecraft:item":
+                    if kind != "item":
                         print("  left out of the loot:", json.dumps(entry)[:160])
                         continue
                     if entry["name"].startswith(NS): name, data = entry["name"], 0
@@ -324,6 +451,7 @@ def loot(folders):
                     if data: parts.insert(0, {"function": "set_data", "data": data})
                     if parts: converted["functions"] = parts
                     entries.append(converted)
+                if not entries: raise SystemExit(f"{file}: a loot pool without any items")
                 pools.append({"rolls": number(pool["rolls"]), "entries": entries})
             Generator.write(BP / f"loot_tables/chests/legacystructures/{file.stem}.json", {"pools": pools})
 
@@ -352,11 +480,13 @@ def main(export, originals, jar, items):
     (RP / "texts/en_US.lang").write_text("".join(f"tile.{NS}{n}.name={language['block.legacystructures.' + n]}\n" for n in generator.names)
                                         + "".join(f"legacystructures.{k}={language['block.legacystructures.' + k]}\n" for k in ("dropper.lunar", "chest.moon", "chest.lab")))
     (RP / "texts/languages.json").write_text('["en_US"]')
-    loot([STANDINS / "loot_table" if free else Path(originals) / "data/legacystructures/loot_table/chests", own / "data/legacystructures/loot_table/chests"])
+    loot([STANDINS / "loot_table" if free else Path(originals) / "data/legacystructures/loot_table", own / "data/legacystructures/loot_table/chests"])
 
-    pieces = Pieces(json.loads((Path(export) / "pieces.json").read_text()))
+    exported_pieces = json.loads((Path(export) / "pieces.json").read_text())
+    add_mineshaft_chests(exported_pieces)
+    pieces = Pieces(exported_pieces, None if free else originals)
     exported = json.loads((Path(export) / "layouts.json").read_text())
-    plans = layouts({name: plan for name, plan in exported.items() if not free or not name.startswith(FROM_FILES)}, pieces)
+    plans = layouts({name: plan for name, plan in exported.items() if not free or not from_files(name)}, pieces)
     library, pod = pieces.add("library"), pieces.add("lunar_pod")
     folder = BP / "structures/legacystructures/p"
     folder.mkdir(parents=True)

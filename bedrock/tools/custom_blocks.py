@@ -8,7 +8,8 @@ NS = "legacystructures:"
 CARDINAL = "minecraft:cardinal_direction"
 SIDES = ("north", "south", "west", "east")
 FALSE_TRUE = (False, True)
-DESTINATIONS = {"overworld": 0x9B30FF, "library": 0xC08040, "nothing": 0xB0B0B0, "ant": 0xFF4040, "last_page": 0xE8D8A0}
+DESTINATIONS = {"overworld": 0x9B30FF, "library": 0xC08040, "nothing": 0xB0B0B0, "ant": 0xFF4040, "last_page": 0xE8D8A0,
+                "perfection": 0x8FD0FF, "bridges": 0xE8F0A0, "terminal": 0x20E020, "isolation": 0x805030, "llama": 0x80C0F0, "missing": 0xFFD040, "content": 0x40B040, "hub": 0x6060FF}
 
 
 def flag(state, on, off):

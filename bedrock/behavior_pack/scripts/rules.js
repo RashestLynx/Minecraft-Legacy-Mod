@@ -17,6 +17,13 @@ const PLAINS = biomes("plains sunflower_plains");
 const DESERT = biomes("desert desert_hills desert_mutated");
 const SNOW = biomes("cold_taiga cold_taiga_hills cold_taiga_mutated ice_plains ice_mountains snowy_slopes");
 const SAVANNA = biomes("savanna"), TAIGA = biomes("taiga taiga_hills"), SNOWY_PLAINS = biomes("ice_plains");
+const DEEP_DARK = biomes("deep_dark"), BASTIONS = biomes("hell crimson_forest warped_forest soulsand_valley");
+const TRAILS = biomes("taiga taiga_hills cold_taiga cold_taiga_hills mega_taiga mega_taiga_hills redwood_taiga_mutated birch_forest_mutated jungle jungle_hills");
+/** Where the first abandoned camps stood, by the names of the Java version. */
+const CAMPS = { bamboo_jungle: "bamboo_jungle bamboo_jungle_hills", birch_forest: "birch_forest birch_forest_hills", cherry_grove: "cherry_grove", dappled_forest: "dappled_forest",
+  flower_forest: "flower_forest", forest: "forest forest_hills", meadow: "meadow", old_growth_birch_forest: "birch_forest_mutated", old_growth_pine_taiga: "mega_taiga mega_taiga_hills",
+  old_growth_spruce_taiga: "redwood_taiga_mutated", pale_garden: "pale_garden", savanna: "savanna", snowy_taiga: "cold_taiga cold_taiga_hills", sparse_jungle: "jungle_edge",
+  swamp: "swampland", taiga: "taiga taiga_hills", windswept_forest: "extreme_hills_plus_trees", wooded_badlands: "mesa_plateau_stone" };
 const MINE = biomes("plains sunflower_plains meadow savanna ice_plains taiga forest desert");
 
 /** One place in every area of spacing x spacing chunks. */
@@ -115,6 +122,16 @@ const inEnd = (dimension, layout, x, z) => {
   return heights[0] < 60 ? undefined : heights[0] - 64;
 };
 
+/** Below an opening in the Nether, on something solid. */
+const inNether = (dimension, layout, x, z, random) => {
+  const [ax, az] = [x + layout.a[0], z + layout.a[1]];
+  if (!isLoaded(dimension, ax, az)) return "wait";
+  for (let y = 32 + random.nextInt(94); y > 32; y--) {
+    if (dimension.getBlock({ x: ax, y, z: az })?.isAir && isSolid(dimension.getBlock({ x: ax, y: y - 1, z: az }))) return y - 1;
+  }
+  return undefined;
+};
+
 /** The colosseum has to be covered by the ground completely. */
 const covered = (dimension, layout, x, z) => {
   const [ax, az] = [x + layout.a[0], z + layout.a[1]];
@@ -158,7 +175,26 @@ export const RULES = {
     { biomes: PLAINS }, { biomes: DESERT }, { biomes: SAVANNA }, { biomes: SNOWY_PLAINS }, { biomes: TAIGA },
     { layouts: "village_potato", biomes: new Set([...PLAINS, ...SAVANNA, ...TAIGA]), height: onGround, mode: "village" }] },
   surface_stronghold: { dimension: OVERWORLD, starts: betaStrongholds, options: [{ layouts: "surface_stronghold", height: typical }] },
-  plank_mineshaft: { dimension: OVERWORLD, starts: betaMineshafts, options: [{ layouts: "plank_mineshaft", height: inWorld, mode: "mineshaft" }] },
+  plank_mineshaft: { dimension: OVERWORLD, starts: betaMineshafts, options: [
+    { layouts: "plank_mineshaft", height: inWorld, mode: "mineshaft" }, { layouts: "old_mineshaft", height: inWorld, mode: "mineshaft" }] },
+  village_1_13: { dimension: OVERWORLD, starts: spread(34, 8, 10387113), options: [
+    { layouts: "village_plains_1_13", biomes: PLAINS, height: onLand, mode: "old_village" }, { layouts: "village_desert_1_13", biomes: DESERT, height: onLand, mode: "old_village" },
+    { layouts: "village_savanna_1_13", biomes: SAVANNA, height: onLand, mode: "old_village" }, { layouts: "village_taiga_1_13", biomes: TAIGA, height: onLand, mode: "old_village" }] },
+  first_village: { dimension: OVERWORLD, starts: spread(34, 8, 48185001), options: [
+    { layouts: "village_plains_18w48a", biomes: PLAINS, height: onGround, mode: "village" }, { layouts: "village_desert_18w50a", biomes: DESERT, height: onGround, mode: "village" },
+    { layouts: "village_savanna_18w50a", biomes: SAVANNA, height: onGround, mode: "village" }, { layouts: "village_snowy_18w50a", biomes: SNOWY_PLAINS, height: onGround, mode: "village" },
+    { layouts: "village_taiga_18w50a", biomes: TAIGA, height: onGround, mode: "village" }] },
+  first_camp: { dimension: OVERWORLD, starts: spread(34, 8, 26300001), options: Object.entries(CAMPS).map(([name, where]) => (
+    { layouts: `abandoned_camp_${name}_26_3_snapshot_2`, biomes: biomes(where), height: onLand, mode: "village" })) },
+  first_ancient_city: { dimension: OVERWORLD, starts: spread(24, 8, 22130013), y: -45, options: [{ layouts: "ancient_city_22w13a", biomes: DEEP_DARK, height: inWorld, mode: "cave" }] },
+  warden_arena: { dimension: OVERWORLD, starts: spread(32, 8, 25140014), y: -45, options: [{ layouts: "warden_arena", biomes: DEEP_DARK, height: inWorld, mode: "cave" }] },
+  old_trail_ruins: { dimension: OVERWORLD, starts: spread(34, 8, 23120012), options: [{ layouts: "trail_ruins_23w12a", biomes: TRAILS, height: onGround }] },
+  old_trial_chambers: { dimension: OVERWORLD, starts: spread(34, 12, 23450045), options: [
+    { layouts: "trial_chambers_23w45a", height: inWorld }, { layouts: "trial_chambers_1_20_6", height: inWorld }, { layouts: "trial_chambers_1_21_1", height: inWorld }] },
+  first_bastion: { dimension: NETHER, starts: spread(30, 4, 20160016), y: 64, options: [
+    { layouts: "bastion_units_20w16a", biomes: BASTIONS, height: inWorld }, { layouts: "bastion_hoglin_stable_20w16a", biomes: BASTIONS, height: inWorld },
+    { layouts: "bastion_treasure_20w16a", biomes: BASTIONS, height: inWorld }, { layouts: "bastion_bridge_20w16a", biomes: BASTIONS, height: inWorld }] },
+  old_nether_fossil: { dimension: NETHER, starts: spread(6, 3, 20060006), y: 64, options: [{ layouts: "nether_fossil_20w06a", biomes: biomes("soulsand_valley"), height: inNether }] },
   desert_pyramid: { dimension: OVERWORLD, starts: spread(32, 8, 14357617), options: [
     { biomes: DESERT }, { layouts: "wool_desert_pyramid", biomes: DESERT, height: lowest }] },
   igloo: { dimension: OVERWORLD, starts: spread(32, 8, 14357617), options: [

@@ -1,5 +1,5 @@
 import { BlockVolume, world } from "@minecraft/server";
-import { LAYOUTS } from "./data.js";
+import { LAYOUTS, PIECES } from "./data.js";
 import { at, clearPlants, fillDown, groundAt, isAreaLoaded, resolve } from "./ground.js";
 import { placePiece } from "./pieces.js";
 import { choose, optionFor, place, RULES } from "./rules.js";
@@ -7,6 +7,8 @@ import { choose, optionFor, place, RULES } from "./rules.js";
 /** The farthest a structure reaches from its start, in chunks. */
 const REACH = 9;
 const SEA_LEVEL = 63;
+/** How much room there is above the floor of what stands in a cave. */
+const CAVE_HEIGHT = 24;
 const DIRT = ["minecraft:dirt", {}];
 
 /**
@@ -126,6 +128,7 @@ function* placePart(dimension, site, part, i, x, z) {
   const { mode } = optionFor(site.l).option;
   const [piece, , partY, , sizeX, sizeZ] = part;
   if (piece < 0) {
+    if (site.l.endsWith("_1_13")) return placePath(dimension, PATHS[site.l.split("_")[1]], x, z, sizeX, sizeZ);
     const gravel = resolve(site.l === "old_desert_village" ? ["minecraft:sandstone", {}] : ["minecraft:gravel", {}]);
     for (let dx = 0; dx < sizeX; dx++) for (let dz = 0; dz < sizeZ; dz++) {
       const ground = groundAt(dimension, x + dx, z + dz);
@@ -155,12 +158,61 @@ function* placePart(dimension, site, part, i, x, z) {
       y = (isAreaLoaded(dimension, mx, mz, mx, mz) ? groundAt(dimension, mx, mz) : site.y + 64) + partY;
       stands = sizeX > 2 && sizeZ > 2;
       if (stands) clear(dimension, x, y + 1, z, sizeX, sizeZ);
-    } else y = 0;
+    } else y = partY; // Streets and farms follow the ground, so this is only how deep they go into it.
     site.h[i] = y;
+  } else if (mode === "cave") {
+    // The original digs a cave for these. What stands inside of an earlier part must not remove it.
+    const { p: parts } = LAYOUTS[site.l][site.i];
+    const inside = parts.slice(0, i).some((other) => part[1] < other[1] + other[4] && part[1] + sizeX > other[1] && part[3] < other[3] + other[5] && part[3] + sizeZ > other[3]);
+    if (!inside) dimension.fillBlocks(new BlockVolume(at(x, y + 1, z), at(x + sizeX - 1, y + CAVE_HEIGHT, z + sizeZ - 1)), "minecraft:air");
+    yield;
   }
+  // Like the original, nothing is dug next to water or lava. It would run in and wash the rails away.
+  if (mode === "mineshaft" && touchesLiquid(dimension, piece, x, y, z)) return;
   yield* placePiece(dimension, piece, x, y, z, mode === "mineshaft" ? "single" : "down");
   if (stands) {
     for (let dx = 0; dx < sizeX; dx++) for (let dz = 0; dz < sizeZ; dz++) fillDown(dimension, x + dx, y - 1, z + dz, resolve(DIRT), 24);
+  }
+}
+
+const LIQUIDS = ["minecraft:water", "minecraft:flowing_water", "minecraft:lava", "minecraft:flowing_lava"];
+
+/** Whether there is any liquid where a piece will be, or right next to it. */
+function touchesLiquid(dimension, piece, x, y, z) {
+  const { t = [], f = [] } = PIECES[piece], boxes = [];
+  for (let i = 0; i < t.length; i += 7) boxes.push([t[i + 1], t[i + 2], t[i + 3], t[i + 1] + t[i + 4] - 1, t[i + 2] + t[i + 5] - 1, t[i + 3] + t[i + 6] - 1]);
+  for (let i = 0; i < f.length; i += 7) boxes.push(f.slice(i, i + 6));
+  if (boxes.length === 0) return false;
+  const low = (axis) => Math.min(...boxes.map((box) => box[axis])) - 1, high = (axis) => Math.max(...boxes.map((box) => box[axis + 3])) + 1;
+  const { min, max } = dimension.heightRange;
+  const from = at(x + low(0), Math.max(y + low(1), min), z + low(2)), to = at(x + high(0), Math.min(y + high(1), max - 1), z + high(2));
+  if (from.y > to.y) return false;
+  return !dimension.getBlocks(new BlockVolume(from, to), { includeTypes: LIQUIDS }, true).getBlockLocationIterator().next().done;
+}
+
+/** What the roads of 1.10 to 1.13 were made of: bridges, on sand, and below that. */
+const PATHS = {
+  plains: ["oak_planks", "gravel", "cobblestone"],
+  desert: ["cut_sandstone", "sandstone", "sandstone"],
+  savanna: ["acacia_planks", "gravel", "acacia_log"],
+  taiga: ["spruce_planks", "gravel", "cobblestone"],
+};
+const SANDS = new Set(["sand", "red_sand", "sandstone", "chiseled_sandstone", "cut_sandstone", "red_sandstone"].map((name) => `minecraft:${name}`));
+
+/** Paths on grass, bridges over water, and gravel through sand. */
+function placePath(dimension, [bridge, gravel, stone], x, z, sizeX, sizeZ) {
+  for (let dx = 0; dx < sizeX; dx++) for (let dz = 0; dz < sizeZ; dz++) {
+    const ground = Math.max(groundAt(dimension, x + dx, z + dz), SEA_LEVEL);
+    const block = dimension.getBlock(at(x + dx, ground - 1, z + dz));
+    if (!block) continue;
+    if (block.isLiquid) block.setType(`minecraft:${bridge}`);
+    else if (block.typeId === "minecraft:grass_block") {
+      clearPlants(dimension, x + dx, ground, z + dz);
+      if (block.above()?.isAir) block.setType("minecraft:grass_path");
+    } else if (SANDS.has(block.typeId)) {
+      block.setType(`minecraft:${gravel}`);
+      block.below()?.setType(`minecraft:${stone}`);
+    }
   }
 }
 

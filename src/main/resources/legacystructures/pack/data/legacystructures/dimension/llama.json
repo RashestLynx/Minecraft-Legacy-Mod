@@ -1,0 +1,8 @@
+{
+  "type": "legacystructures:llama",
+  "generator": {
+    "type": "legacystructures:legacy",
+    "kind": "llama",
+    "biome": "minecraft:the_void"
+  }
+}

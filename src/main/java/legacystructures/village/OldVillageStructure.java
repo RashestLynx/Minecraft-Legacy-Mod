@@ -1,6 +1,5 @@
 package legacystructures.village;
 
-import com.mojang.serialization.Codec;
 import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import java.util.ArrayList;
@@ -17,18 +16,18 @@ import net.minecraft.world.level.levelgen.structure.Structure;
 import net.minecraft.world.level.levelgen.structure.StructureType;
 import net.minecraft.world.level.levelgen.structure.pieces.StructurePiecesBuilder;
 
-/** The village layout of Beta 1.8: a well, gravel roads leading away from it, and buildings along them. */
+/** The village layout used from Beta 1.8 to 1.13.2: a well, gravel roads leading away from it, and buildings along them. */
 public class OldVillageStructure extends Structure {
 	public static final MapCodec<OldVillageStructure> CODEC = RecordCodecBuilder.mapCodec(i -> i.group(
-			settingsCodec(i), Codec.BOOL.optionalFieldOf("desert", false).forGetter(s -> s.desert)).apply(i, OldVillageStructure::new));
+			settingsCodec(i), VillageStyle.CODEC.fieldOf("style").forGetter(s -> s.style)).apply(i, OldVillageStructure::new));
 	private static final int GROUND = 64;
 	private static final int MAX_DISTANCE = 112;
 
-	private final boolean desert;
+	private final VillageStyle style;
 
-	public OldVillageStructure(StructureSettings settings, boolean desert) {
+	public OldVillageStructure(StructureSettings settings, VillageStyle style) {
 		super(settings);
-		this.desert = desert;
+		this.style = style;
 	}
 
 	@Override
@@ -38,11 +37,19 @@ public class OldVillageStructure extends Structure {
 
 	@Override
 	public Optional<GenerationStub> findGenerationPoint(GenerationContext context) {
-		if (!Config.get().isEnabled(desert ? "old_desert_village" : "old_village")) return Optional.empty();
+		if (!Config.get().isEnabled(name())) return Optional.empty();
 		int x = context.chunkPos().getMinBlockX() + 2, z = context.chunkPos().getMinBlockZ() + 2;
 		int y = surface(context, x, z);
 		if (y < context.chunkGenerator().getSeaLevel()) return Optional.empty();
 		return Optional.of(new GenerationStub(new BlockPos(x, y, z), builder -> generate(builder, context, x, z)));
+	}
+
+	private String name() {
+		return switch (style) {
+			case BETA -> "old_village";
+			case BETA_DESERT -> "old_desert_village";
+			default -> "village_" + style.getSerializedName() + "_1_13";
+		};
 	}
 
 	private static int surface(GenerationContext context, int x, int z) {
@@ -86,12 +93,14 @@ public class OldVillageStructure extends Structure {
 		private final List<Kind> kinds = new ArrayList<>();
 		private final RandomSource random;
 		private final int startX, startZ;
+		private final boolean zombies;
 		private Kind last;
 
 		Plan(RandomSource random, int startX, int startZ) {
 			this.random = random;
 			this.startX = startX;
 			this.startZ = startZ;
+			zombies = !style.isBeta() && random.nextInt(50) == 0;
 			addKind("hut", 4, 2, 4);
 			addKind("church", 20, 0, 1);
 			addKind("library", 20, 0, 2);
@@ -115,7 +124,7 @@ public class OldVillageStructure extends Structure {
 		void build() {
 			Direction direction = Direction.from2DDataValue(random.nextInt(4));
 			BoundingBox well = new BoundingBox(startX, GROUND, startZ, startX + 5, GROUND + 15, startZ + 5);
-			pieces.add(new OldVillagePiece(OldVillagePiece.WELL, desert, well, direction));
+			pieces.add(new OldVillagePiece(OldVillagePiece.WELL, style, zombies, well, direction));
 			addRoad(well.minX() - 1, well.minZ() + 1, Direction.WEST);
 			addRoad(well.maxX() + 1, well.minZ() + 1, Direction.EAST);
 			addRoad(well.minX() + 1, well.minZ() - 1, Direction.NORTH);
@@ -175,7 +184,7 @@ public class OldVillageStructure extends Structure {
 			for (int length = 7 * between(3, 5); length >= 7; length -= 7) {
 				BoundingBox box = BoundingBox.orientBox(x, GROUND, z, 0, 0, 0, 3, 3, length, direction);
 				if (isBlocked(box)) continue;
-				OldVillagePiece road = new OldVillagePiece(OldVillagePiece.ROAD, desert, box, direction);
+				OldVillagePiece road = new OldVillagePiece(OldVillagePiece.ROAD, style, zombies, box, direction);
 				pieces.add(road);
 				roads.add(road);
 				return;
@@ -213,10 +222,10 @@ public class OldVillageStructure extends Structure {
 		}
 
 		private OldVillagePiece tryPlace(String building, int x, int z, Direction direction) {
-			Layout layout = Layout.get(building);
+			Layout layout = Layout.get(style.folder() + building);
 			BoundingBox box = BoundingBox.orientBox(x, GROUND, z, 0, 0, 0, layout.width, layout.height, layout.depth, direction);
 			if (isBlocked(box)) return null;
-			OldVillagePiece piece = new OldVillagePiece(building, desert, box, direction);
+			OldVillagePiece piece = new OldVillagePiece(building, style, zombies, box, direction);
 			pieces.add(piece);
 			return piece;
 		}

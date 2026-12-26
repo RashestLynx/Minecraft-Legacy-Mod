@@ -1,6 +1,7 @@
 {
-  "type": "legacystructures:plank_mineshaft",
+  "type": "legacystructures:old_mineshaft",
   "biomes": "#minecraft:has_structure/mineshaft",
   "spawn_overrides": {},
-  "step": "underground_structures"
+  "step": "underground_structures",
+  "planks": true
 }

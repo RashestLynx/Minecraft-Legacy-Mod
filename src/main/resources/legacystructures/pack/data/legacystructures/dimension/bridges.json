@@ -1,0 +1,8 @@
+{
+  "type": "legacystructures:bridges",
+  "generator": {
+    "type": "legacystructures:legacy",
+    "kind": "bridges",
+    "biome": "minecraft:the_void"
+  }
+}

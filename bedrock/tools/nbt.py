@@ -1,5 +1,5 @@
-"""Writes little endian NBT and .mcstructure files."""
-import struct
+"""Writes little endian NBT and .mcstructure files, and reads the structure files of the Java version."""
+import gzip, struct
 
 
 class Byte(int): pass
@@ -53,3 +53,38 @@ def structure(size, blocks, water=(), entities=None):
         "format_version": 1, "size": list(size), "structure_world_origin": [0, 0, 0],
         "structure": {"block_indices": layers, "entities": [], "palette": {"default": {"block_palette": order, "block_position_data": data}}},
     })[1]
+
+
+def read_java(path):
+    """A structure file of the Java version."""
+    data, pos = gzip.decompress(path.read_bytes()), 0
+
+    def number(form):
+        nonlocal pos
+        value, = struct.unpack_from(">" + form, data, pos)
+        pos += struct.calcsize(form)
+        return value
+
+    def string():
+        nonlocal pos
+        length = number("H")
+        pos += length
+        return data[pos - length:pos].decode("utf-8", "replace")
+
+    def value(kind):
+        if kind < 7: return number("_bhiqfd"[kind])
+        if kind == 8: return string()
+        if kind == 9:
+            inner = number("b")
+            return [value(inner) for _ in range(number("i"))]
+        if kind == 10:
+            result = {}
+            while inner := number("b"):
+                name = string()
+                result[name] = value(inner)
+            return result
+        return [number({7: "b", 11: "i", 12: "q"}[kind]) for _ in range(number("i"))]
+
+    kind = number("b")
+    string()
+    return value(kind)

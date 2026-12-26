@@ -47,6 +47,9 @@ export function* placeFeatures(dimension, seed, chunkX, chunkZ) {
       // There is no void on the moon, but there is one in the End.
       if (y > 1) yield* placePiece(dimension, LUNAR_POD, x, y, z);
     }
+    if (random.nextInt(Math.abs(chunkX) <= 5 && Math.abs(chunkZ) <= 5 ? 5 : 40) === 0) placeEndSpike(dimension, random, chunkX * 16 + random.nextInt(16), chunkZ * 16 + random.nextInt(16));
+    yield;
+    yield* placeInAir(dimension, random, "space_igloo", 900, chunkX, chunkZ);
     return;
   }
   if (dimension.id !== "minecraft:overworld") return;
@@ -65,6 +68,52 @@ export function* placeFeatures(dimension, seed, chunkX, chunkZ) {
   }
   if (random.nextInt(64) === 0 && LAYOUTS.quartz_fossil) yield* placeFossil(dimension, random, chunkX * 16 + random.nextInt(16), random.nextInt(320), chunkZ * 16 + random.nextInt(16));
   placeGlassPillar(dimension, chunkX, chunkZ);
+  yield;
+  if (random.nextInt(53) === 0) yield* placeGeode(dimension, random, chunkX * 16 + random.nextInt(16), chunkZ * 16 + random.nextInt(16));
+  yield* placeInAir(dimension, random, "dirty_ice_ball", 400, chunkX, chunkZ);
+  yield* placeSulfurSpring(dimension, random, chunkX * 16 + random.nextInt(16), chunkZ * 16 + random.nextInt(16));
+}
+
+/** The obsidian pillars of 1.0 to 1.8: anywhere in the End, 6 to 37 blocks high. */
+export function placeEndSpike(dimension, random, x, z) {
+  const height = random.nextInt(32) + 6, radius = random.nextInt(4) + 1, y = groundAt(dimension, x, z);
+  if (y <= 1) return false;
+  /** @type {[number, number][]} */
+  const cells = [];
+  for (let dx = -radius; dx <= radius; dx++) for (let dz = -radius; dz <= radius; dz++) if (dx * dx + dz * dz <= radius * radius + 1) cells.push([dx, dz]);
+  if (!cells.every(([dx, dz]) => dimension.getBlock(at(x + dx, y - 1, z + dz))?.typeId === "minecraft:end_stone")) return false;
+  const top = Math.min(y + height, dimension.heightRange.max - 2);
+  for (const [dx, dz] of cells) dimension.fillBlocks(new BlockVolume(at(x + dx, y, z + dz), at(x + dx, top - 1, z + dz)), "minecraft:obsidian");
+  dimension.setBlockType(at(x, top, z), "minecraft:bedrock");
+  dimension.spawnEntity("minecraft:ender_crystal", { x: x + 0.5, y: top + 1, z: z + 0.5 });
+  return true;
+}
+
+/** Things from the mines of 25w14craftmine that hang in the air. */
+function* placeInAir(dimension, random, name, chance, chunkX, chunkZ) {
+  const y = 80 + random.nextInt(81), start = random.nextInt(chance), layouts = LAYOUTS[name];
+  if (start !== 0 || !layouts) return;
+  const [part] = layouts[random.nextInt(layouts.length)].p;
+  const x = chunkX * 16 + random.nextInt(16), z = chunkZ * 16 + random.nextInt(16);
+  if (groundAt(dimension, x, z) < y) yield* placePiece(dimension, part[0], x, y, z);
+}
+
+/** The first geodes, from 20w45a to 21w07a, had a shell of tuff. */
+function* placeGeode(dimension, random, x, z) {
+  const layouts = LAYOUTS.tuff_geode, bottom = dimension.heightRange.min + 6, y = bottom + random.nextInt(31 - bottom);
+  // They were exported at a height of 100. An opening to the outside is part of them.
+  if (![-6, 0, 6].every((dx) => [-6, 0, 6].every((dz) => isSolid(dimension.getBlock(at(x + dx, y, z + dz)))))) return;
+  for (const part of layouts[random.nextInt(layouts.length)].p) yield* placePiece(dimension, part[0], x + part[1], y - 100, z + part[3]);
+}
+
+/** The first sulfur springs of 26.2 Snapshot 1, on the surface above a sulfur cave. */
+function* placeSulfurSpring(dimension, random, x, z) {
+  const layouts = LAYOUTS.sulfur_spring, roll = random.nextInt(24);
+  if (roll !== 0 || !layouts) return;
+  const ground = groundAt(dimension, x, z);
+  if (ground < 63 || ![40, 20, 0].some((y) => dimension.getBiome(at(x, y, z)).id === "minecraft:sulfur_caves")) return;
+  const [part] = layouts[random.nextInt(layouts.length)].p;
+  yield* placePiece(dimension, part[0], x - (part[4] >> 1), ground - 2, z - (part[5] >> 1));
 }
 
 function* placePyramid(dimension, chunkX, chunkZ, centre) {

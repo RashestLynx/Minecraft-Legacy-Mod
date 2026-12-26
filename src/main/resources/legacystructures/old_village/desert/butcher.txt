@@ -1,0 +1,117 @@
+size 9 7 11
+origin 0 0 -1
+foundation sandstone
+steps 2
+step sandstone_stairs[facing=north]
+villagers 4 2 2
+key . air
+key # sandstone
+key = glass_pane[north=true,south=true]
+key % sandstone_stairs[facing=north]
+key & sandstone_stairs[facing=south]
+key * cut_sandstone
+key + sandstone_stairs[facing=west]
+key o dirt
+key x oak_door[facing=north,half=lower,hinge=left]
+key X oak_fence
+key O oak_fence[north=true,south=true]
+key H oak_fence[east=true,south=true]
+key T oak_door[facing=north,half=upper,hinge=left]
+key L oak_pressure_plate
+key A glass_pane[east=true,west=true]
+key B wall_torch[facing=north]
+key C oak_fence[east=true,west=true]
+key D smooth_stone_slab[type=double]
+key E wall_torch[facing=south]
+key F oak_fence[south=true,west=true]
+layer
+|
+|#########
+|#****DDD#
+|#****DDD#
+|#****DDD#
+|#*******#
+|#########
+|  oooo#oo
+|  ooooooo
+|  ooooooo
+|  ooooooo
+|  ooooooo
+layer
+|
+|##x######
+|#.....D.#
+|#.....D.#
+|#+X.....#
+|#*%.....#
+|######x##
+|  O.....O
+|  O.....O
+|  O.....O
+|  O.....O
+|  HCCCCCF
+layer
+|
+|#*T**A**#
+|#.......#
+|=.......=
+|=.L.....=
+|#.......#
+|#*AA**T*#
+|  .......
+|  .......
+|  .......
+|  .......
+|  .......
+layer
+|%%%%%%%%%
+|#*******#
+|#.B.....#
+|#.......#
+|#.......#
+|#.....E.#
+|#*******#
+|&&&&&&&&&
+|  .......
+|  .......
+|  .......
+|  .......
+layer
+|
+|%%%%%%%%%
+|*********
+|*.......*
+|*.......*
+|*********
+|&&&&&&&&&
+|  .......
+|  .......
+|  .......
+|  .......
+|  .......
+layer
+|
+|
+|%%%%%%%%%
+|*********
+|*********
+|&&&&&&&&&
+|
+|
+|
+|
+|
+|
+layer
+|
+|
+|
+|%%%%%%%%%
+|&&&&&&&&&
+|
+|
+|
+|
+|
+|
+|

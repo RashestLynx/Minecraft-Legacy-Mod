@@ -1,0 +1,56 @@
+size 5 6 5
+origin 0 0 0
+foundation cobblestone
+steps 2
+step cobblestone_stairs[facing=north]
+villagers 1 2 1
+key . air
+key # cobblestone
+key = spruce_planks
+key % glass_pane[north=true,south=true]
+key & spruce_log
+key * spruce_fence[east=true,north=true]
+key + spruce_fence[north=true,south=true]
+key o spruce_fence[east=true,south=true]
+key x spruce_fence[east=true,west=true]
+key X glass_pane[east=true,west=true]
+key O wall_torch[facing=north]
+key H ladder[facing=south]
+key T spruce_fence[north=true,west=true]
+key L spruce_fence[south=true,west=true]
+layer
+|#####
+|#####
+|#####
+|#####
+|#####
+layer
+|#= =#
+|=...=
+|=...=
+|=..H=
+|#===#
+layer
+|#= =#
+|=...=
+|%...%
+|=..H=
+|#=X=#
+layer
+|#===#
+|=.O.=
+|=...=
+|=..H=
+|#===#
+layer
+|&&&&&
+|&===&
+|&===&
+|&==H&
+|&&&&&
+layer
+|*xxxT
+|+   +
+|+   +
+|+   +
+|oxxxL

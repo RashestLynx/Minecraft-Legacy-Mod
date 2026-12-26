@@ -1,0 +1,14 @@
+{
+  "placement": {
+    "type": "minecraft:random_spread",
+    "salt": 20060006,
+    "spacing": 6,
+    "separation": 3
+  },
+  "structures": [
+    {
+      "structure": "legacystructures:nether_fossil_20w06a",
+      "weight": 1
+    }
+  ]
+}

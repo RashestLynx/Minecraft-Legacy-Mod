@@ -1,0 +1,55 @@
+size 5 6 5
+origin 0 0 0
+foundation acacia_log
+steps 2
+step cobblestone_stairs[facing=north]
+villagers 1 2 1
+key . air
+key # acacia_log
+key = acacia_planks
+key % glass_pane[north=true,south=true]
+key & acacia_fence[east=true,north=true]
+key * acacia_fence[north=true,south=true]
+key + acacia_fence[east=true,south=true]
+key o acacia_fence[east=true,west=true]
+key x glass_pane[east=true,west=true]
+key X wall_torch[facing=north]
+key O ladder[facing=south]
+key H acacia_fence[north=true,west=true]
+key T acacia_fence[south=true,west=true]
+layer
+|#####
+|#####
+|#####
+|#####
+|#####
+layer
+|#= =#
+|=...=
+|=...=
+|=..O=
+|#===#
+layer
+|#= =#
+|=...=
+|%...%
+|=..O=
+|#=x=#
+layer
+|#===#
+|=.X.=
+|=...=
+|=..O=
+|#===#
+layer
+|#####
+|#===#
+|#===#
+|#==O#
+|#####
+layer
+|&oooH
+|*   *
+|*   *
+|*   *
+|+oooT

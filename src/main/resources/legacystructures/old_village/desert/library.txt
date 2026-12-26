@@ -1,0 +1,101 @@
+size 9 9 6
+origin 0 0 -1
+foundation sandstone
+steps 1
+step sandstone_stairs[facing=north]
+villagers 2 2 1
+key . air
+key # sandstone
+key = cut_sandstone
+key % glass_pane[north=true,south=true]
+key & sandstone_stairs[facing=north]
+key * sandstone_stairs[facing=south]
+key + oak_door[facing=north,half=lower,hinge=left]
+key o oak_door[facing=north,half=upper,hinge=left]
+key x bookshelf
+key X glass_pane[east=true,west=true]
+key O oak_fence
+key H oak_pressure_plate
+key T crafting_table
+key L sandstone_stairs[facing=east]
+layer
+|
+|#########
+|#########
+|#########
+|#########
+|#########
+|#########
+|
+layer
+|
+|#+#######
+|#......T#
+|#.......#
+|#...O.OL#
+|#..&&&&=#
+|#########
+|
+layer
+|
+|#o==XXX=#
+|=.......=
+|%.......%
+|%...H.H.%
+|=.......=
+|#=XX=XX=#
+|
+layer
+|
+|#===XXX=#
+|=.......=
+|%.......%
+|%.......%
+|=xxxxxxx=
+|#=======#
+|
+layer
+|
+|#=======#
+|=========
+|=.......=
+|=.......=
+|=========
+|#=======#
+|
+layer
+|&&&&&&&&&
+|#########
+|#########
+|#########
+|#########
+|#########
+|#########
+|*********
+layer
+|
+|&&&&&&&&&
+|#########
+|#########
+|#########
+|#########
+|*********
+|
+layer
+|
+|
+|&&&&&&&&&
+|#########
+|#########
+|*********
+|
+|
+layer
+|
+|
+|
+|&&&&&&&&&
+|*********
+|
+|
+|

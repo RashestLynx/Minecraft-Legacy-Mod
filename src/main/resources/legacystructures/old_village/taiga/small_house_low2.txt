@@ -1,0 +1,52 @@
+size 4 6 5
+origin 0 0 0
+foundation cobblestone
+steps 1
+step cobblestone_stairs[facing=north]
+villagers 1 2 1
+key . air
+key # cobblestone
+key = spruce_log
+key % spruce_planks
+key & glass_pane[north=true,south=true]
+key * dirt
+key + spruce_door[facing=north,half=lower,hinge=left]
+key o spruce_door[facing=north,half=upper,hinge=left]
+key x spruce_fence[east=true,north=true]
+key X oak_pressure_plate
+layer
+|####
+|#**#
+|#**#
+|#**#
+|####
+layer
+|=+%=
+|%..%
+|%..%
+|%.x%
+|=%%=
+layer
+|=o%=
+|%..%
+|&..&
+|%.X%
+|=%%=
+layer
+|=%%=
+|%..%
+|%..%
+|%..%
+|=%%=
+layer
+| ==
+|====
+|====
+|====
+| ==.
+layer
+|
+| ...
+| ...
+| ...
+| ...

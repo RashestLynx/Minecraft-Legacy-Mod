@@ -1,0 +1,30 @@
+{
+  "placement": {
+    "type": "minecraft:random_spread",
+    "salt": 10387113,
+    "spacing": 34,
+    "separation": 8,
+    "exclusion_zone": {
+      "chunk_count": 10,
+      "other_set": "minecraft:villages"
+    }
+  },
+  "structures": [
+    {
+      "structure": "legacystructures:village_plains_1_13",
+      "weight": 1
+    },
+    {
+      "structure": "legacystructures:village_desert_1_13",
+      "weight": 1
+    },
+    {
+      "structure": "legacystructures:village_savanna_1_13",
+      "weight": 1
+    },
+    {
+      "structure": "legacystructures:village_taiga_1_13",
+      "weight": 1
+    }
+  ]
+}

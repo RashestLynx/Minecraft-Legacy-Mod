@@ -1,4 +1,5 @@
-import { world } from "@minecraft/server";
+import { system, world } from "@minecraft/server";
+import { isLoaded } from "./ground.js";
 import { pyramidCentre, terrainOf } from "./features.js";
 import { optionFor, RULES } from "./rules.js";
 import { JavaRandom } from "./javaRandom.js";
@@ -43,7 +44,7 @@ export function* locate(dimension, name, { x, z }, tell) {
       yield;
     }
     places.sort((a, b) => Math.hypot(a[0] - x, a[1] - z) - Math.hypot(b[0] - x, b[1] - z));
-    if (places.length > 0) return found(places[0][0], places[0][1]);
+    for (const [px, pz] of places) if (y >= 0 || !option.biomes || (yield* isReally(dimension, { x: px, y, z: pz }, option.biomes))) return found(px, pz);
   }
   return tell(`There is no ${name} within ${RANGE * 16} blocks.`);
 }
@@ -69,6 +70,25 @@ function isBiome(dimension, pos, biome) {
     return !!at && Math.abs(at.x - pos.x) <= 8 && Math.abs(at.z - pos.z) <= 8;
   } catch {
     return false;
+  }
+}
+
+/** Deep below the ground the game's guess ignores the height, so this loads the chunk for a moment to look at the biome there. */
+function* isReally(dimension, pos, biomes) {
+  const id = "legacystructures:locate", areas = world.tickingAreaManager, until = system.currentTick + 200;
+  let own = false;
+  try {
+    if (!isLoaded(dimension, pos.x, pos.z)) {
+      if (areas.hasTickingArea(id)) areas.removeTickingArea(id);
+      own = true;
+      areas.createTickingArea(id, { dimension, from: pos, to: pos }).catch(() => {});
+      while (!isLoaded(dimension, pos.x, pos.z) && system.currentTick < until) yield;
+    }
+    return !isLoaded(dimension, pos.x, pos.z) || biomes.has(dimension.getBiome(pos).id);
+  } catch {
+    return true;
+  } finally {
+    if (own && areas.hasTickingArea(id)) areas.removeTickingArea(id);
   }
 }
 

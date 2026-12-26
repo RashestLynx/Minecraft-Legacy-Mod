@@ -1,0 +1,51 @@
+size 4 6 5
+origin 0 0 0
+foundation acacia_log
+steps 1
+step cobblestone_stairs[facing=north]
+villagers 1 2 1
+key . air
+key # acacia_log
+key = acacia_planks
+key % glass_pane[north=true,south=true]
+key & dirt
+key * acacia_door[facing=north,half=lower,hinge=left]
+key + acacia_fence[north=true,west=true]
+key o acacia_door[facing=north,half=upper,hinge=left]
+key x oak_pressure_plate
+layer
+|####
+|#&&#
+|#&&#
+|#&&#
+|####
+layer
+|#*=#
+|=..=
+|=..=
+|=+.=
+|#==#
+layer
+|#o=#
+|=..=
+|%..%
+|=x.=
+|#==#
+layer
+|#==#
+|=..=
+|=..=
+|=..=
+|#==#
+layer
+| ##
+|####
+|####
+|####
+| ##.
+layer
+|
+| ...
+| ...
+| ...
+| ...

@@ -44,7 +44,12 @@ import net.minecraft.server.packs.repository.RepositorySource;
 public final class Originals {
 	private static final String ID = "legacystructures_originals";
 
-	private record Version(String name, String sha1, int size, Map<String, String> files) {
+	/**
+	 * @param files where each file goes
+	 * @param folders the same for everything in a folder
+	 * @param renames beginnings of names that change, so that several versions of a structure can exist next to each other
+	 */
+	private record Version(String name, String sha1, int size, Map<String, String> files, Map<String, String> folders, Map<String, String> renames) {
 	}
 
 	private Originals() {
@@ -52,6 +57,11 @@ public final class Originals {
 
 	private static Path directory() {
 		return FabricLoader.getInstance().getGameDir().resolve(ID);
+	}
+
+	/** Whether the pack is there. */
+	public static boolean exist() {
+		return Files.exists(directory().resolve("version.txt"));
 	}
 
 	/** Creates the pack if this is the first start with this version of the mod and the game. */
@@ -91,9 +101,17 @@ public final class Originals {
 			List<Future<Void>> tasks = new ArrayList<>();
 			for (Version version : versions) {
 				tasks.add(executor.submit((Callable<Void>) () -> {
-					Map<String, byte[]> files = new ClientJar(http, version.sha1(), version.size()).read(version.files().keySet());
-					for (Map.Entry<String, String> file : version.files().entrySet()) {
-						write(root.resolve(file.getValue()), converter.convert(file.getValue(), files.get(file.getKey())));
+					ClientJar jar = new ClientJar(http, version.sha1(), version.size());
+					Map<String, String> targetsBySource = new LinkedHashMap<>(version.files());
+					for (Map.Entry<String, String> folder : version.folders().entrySet()) {
+						for (String name : jar.names()) {
+							if (!name.startsWith(folder.getKey()) || name.endsWith("/")) continue;
+							targetsBySource.put(name, folder.getValue() + name.substring(folder.getKey().length()));
+						}
+					}
+					Map<String, byte[]> files = jar.read(targetsBySource.keySet());
+					for (Map.Entry<String, String> file : targetsBySource.entrySet()) {
+						write(root.resolve(file.getValue()), converter.convert(file.getValue(), files.get(file.getKey()), version.renames()));
 					}
 					LegacyStructures.LOGGER.info("Got {} files of {}", files.size(), version.name());
 					return null;
@@ -112,8 +130,13 @@ public final class Originals {
 			for (String line; (line = reader.readLine()) != null; ) {
 				if (line.isBlank() || line.startsWith("#")) continue;
 				String[] part = line.split(" ");
-				if (part[0].equals("version")) versions.add(new Version(part[1], part[2], Integer.parseInt(part[3]), new LinkedHashMap<>()));
-				else versions.getLast().files().put(part[0], part[1]);
+				switch (part[0]) {
+					case "version" -> versions.add(new Version(part[1], part[2], Integer.parseInt(part[3]),
+							new LinkedHashMap<>(), new LinkedHashMap<>(), new LinkedHashMap<>()));
+					case "all" -> versions.getLast().folders().put(part[1], part[2]);
+					case "rename" -> versions.getLast().renames().put(part[1], part[2]);
+					default -> versions.getLast().files().put(part[0], part[1]);
+				}
 			}
 		}
 		return versions;

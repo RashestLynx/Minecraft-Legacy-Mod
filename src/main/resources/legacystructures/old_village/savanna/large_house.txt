@@ -1,0 +1,109 @@
+size 9 7 12
+origin 0 0 -1
+foundation acacia_log
+steps 2
+step acacia_stairs[facing=north]
+villagers 4 2 2
+key . air
+key # acacia_log
+key = glass_pane[north=true,south=true]
+key % acacia_stairs[facing=north]
+key & acacia_stairs[facing=south]
+key * acacia_planks
+key + acacia_stairs[facing=east]
+key o acacia_door[facing=north,half=lower,hinge=left]
+key x acacia_door[facing=north,half=upper,hinge=left]
+key X wall_torch[facing=north]
+key O glass_pane[east=true,west=true]
+key H acacia_stairs[facing=west]
+layer
+| . .
+|#########
+|#*******#
+|#*******#
+|#*******#
+|#*******#
+|###*****#
+|  #*****#
+|  #*****#
+|  #*****#
+|  #*****#
+|  #######
+layer
+| ...
+|##o######
+|#.......#
+|#.......#
+|#.......#
+|#.......#
+|###     #
+|  #.....#
+|  #.....#
+|  #.....#
+|  #.....#
+|  #######
+layer
+| ...
+|#*x*#O#*#
+|#.......#
+|=.......=
+|=.......=
+|#.......#
+|#**     *
+|  #.....#
+|  =.....=
+|  =.....=
+|  #.....#
+|  #######
+layer
+|%%%%%%%%%
+|#*******#
+|#.X.....#
+|#.......#
+|#.......#
+|#.......#
+|#**     #
+|&*#.....#
+| +#.....#
+| +#.....#
+| +#.....#
+| +#######
+layer
+|
+|%%%%%%%%%
+|*********
+|*......**
+|*......**
+|****...**
+|&&**   *H
+|  +*...*H
+|  +*...*H
+|  +*...*H
+|  +*...*H
+|  +*#O#*H
+layer
+|
+|
+|%%%%%%%%%
+|*********
+|*********
+|&&&** **&
+|   +* *H
+|   +* *H
+|   +* *H
+|   +* *H
+|   +* *H
+|   +***H
+layer
+|
+|
+|
+|%%%%%%%%%
+|&&&&***&&
+|    +*H
+|    +*H
+|    +*H
+|    +*H
+|    +*H
+|    +*H
+|    +*H

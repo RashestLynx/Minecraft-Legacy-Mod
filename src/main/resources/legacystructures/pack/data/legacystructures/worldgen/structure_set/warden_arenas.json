@@ -1,0 +1,1 @@
+{"placement":{"type":"minecraft:random_spread","salt":25140014,"spacing":32,"separation":8,"exclusion_zone":{"chunk_count":10,"other_set":"minecraft:ancient_cities"}},"structures":[{"structure":"legacystructures:warden_arena","weight":1}]}

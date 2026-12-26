@@ -15,14 +15,19 @@ public final class Config {
 	private static final Gson GSON = new GsonBuilder().setPrettyPrinting().create();
 	private static Config instance;
 
-	/** "mossy_cobblestone" (January 2010), "planks" (February 2010) or "none". */
+	/**
+	 * "mossy_cobblestone" (January 2010), "planks" (February 2010), "none", or the version whose chests the house should have:
+	 * "20100124-2119", "20100124-2310", "20100125", "20100128", "20100129" or "20100130".
+	 */
 	public String startingHouse = "mossy_cobblestone";
-	/** Fill the mossy cobblestone house with its original chests, including 54 stacks of TNT. */
+	/** Whether the mossy cobblestone house has its chests, including 54 stacks of TNT. */
 	public boolean startingHouseChests = true;
 	public boolean obsidianWalls = true;
 	public boolean glassPillars = true;
 	public boolean monsterHouses = true;
 	public boolean lunarBases = true;
+	/** Where the randomly placed End spikes of 1.0 to 1.8 stand: "outer_islands", "everywhere" (also around the dragon) or "none". */
+	public String oldEndSpikes = "outer_islands";
 	/** Fetch the removed structure files from Mojang's servers the first time the game starts. */
 	public boolean downloadOriginals = true;
 	/** Structures that should not generate, for example "brick_pyramid". */

@@ -51,7 +51,7 @@ import net.minecraft.world.level.levelgen.structure.templatesystem.StructureTemp
 /** The worlds behind the Funky Portal. */
 public class LegacyChunkGenerator extends ChunkGenerator {
 	public enum Kind implements StringRepresentable {
-		LIBRARY, NOTHING, ANT, LAST_PAGE;
+		LIBRARY, NOTHING, ANT, LAST_PAGE, PERFECTION, BRIDGES, TERMINAL, ISOLATION, LLAMA, MISSING, CONTENT, HUB;
 
 		private static final Codec<Kind> CODEC = StringRepresentable.fromEnum(Kind::values);
 
@@ -91,9 +91,9 @@ public class LegacyChunkGenerator extends ChunkGenerator {
 	public CompletableFuture<ChunkAccess> buildTerrain(ChunkAccess chunk, Blender blender, RandomState random, StructureManager structures,
 			WorldGenRegion region, Set<Holder<Biome>> biomes) {
 		BlockState floor = floor();
-		if (floor != null) {
-			BlockPos.MutableBlockPos pos = new BlockPos.MutableBlockPos();
-			for (int x = 0; x < 16; x++) for (int z = 0; z < 16; z++) chunk.setBlockState(pos.set(x, 0, z), floor);
+		BlockPos.MutableBlockPos pos = new BlockPos.MutableBlockPos();
+		for (int y = 0; y < floorHeight(); y++) {
+			for (int x = 0; x < 16; x++) for (int z = 0; z < 16; z++) chunk.setBlockState(pos.set(x, y, z), floor);
 		}
 		return CompletableFuture.completedFuture(chunk);
 	}
@@ -101,8 +101,21 @@ public class LegacyChunkGenerator extends ChunkGenerator {
 	private BlockState floor() {
 		return switch (kind) {
 			case ANT -> Blocks.CONCRETE.white().defaultBlockState();
-			case LAST_PAGE -> Blocks.CONCRETE.black().defaultBlockState();
+			case LAST_PAGE, TERMINAL -> Blocks.CONCRETE.black().defaultBlockState();
+			case PERFECTION -> Blocks.STONE.defaultBlockState();
+			case ISOLATION -> Blocks.DIRT.defaultBlockState();
+			case LLAMA -> Blocks.BEDROCK.defaultBlockState();
 			default -> null;
+		};
+	}
+
+	private int floorHeight() {
+		return switch (kind) {
+			case ANT, LAST_PAGE -> 1;
+			case TERMINAL -> 16;
+			case PERFECTION, ISOLATION -> 64;
+			case LLAMA -> 256;
+			default -> 0;
 		};
 	}
 
@@ -125,6 +138,8 @@ public class LegacyChunkGenerator extends ChunkGenerator {
 				}
 			}
 			case LAST_PAGE -> LastPage.place(level, pos);
+			case HUB -> Hub.place(level, pos);
+			default -> EasterEggs.place(kind, level, pos);
 		}
 	}
 
@@ -183,8 +198,8 @@ public class LegacyChunkGenerator extends ChunkGenerator {
 
 	@Override
 	public NoiseColumn getBaseColumn(int x, int z, LevelHeightAccessor height, RandomState random) {
-		NoiseColumn column = new NoiseColumn(getMinY(), 1);
-		if (floor() != null) column.setSolid(0);
+		NoiseColumn column = new NoiseColumn(getMinY(), Math.max(floorHeight(), 1));
+		for (int y = 0; y < floorHeight(); y++) column.setSolid(y);
 		return column;
 	}
 

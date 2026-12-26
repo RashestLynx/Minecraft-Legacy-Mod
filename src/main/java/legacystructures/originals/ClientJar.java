@@ -36,6 +36,7 @@ final class ClientJar {
 	private final HttpClient http;
 	private final URI uri;
 	private final int size;
+	private Map<String, Entry> directory;
 
 	ClientJar(HttpClient http, String sha1, int size) {
 		this.http = http;
@@ -43,8 +44,14 @@ final class ClientJar {
 		this.size = size;
 	}
 
+	/** The names of all files, for finding out what is in a folder. */
+	Collection<String> names() throws IOException, InterruptedException {
+		if (directory == null) directory = readDirectory();
+		return directory.keySet();
+	}
+
 	Map<String, byte[]> read(Collection<String> names) throws IOException, InterruptedException {
-		Map<String, Entry> directory = readDirectory();
+		names();
 		List<Entry> wanted = new ArrayList<>();
 		for (String name : names) {
 			Entry entry = directory.get(name);

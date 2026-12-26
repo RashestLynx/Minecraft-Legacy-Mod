@@ -1,0 +1,71 @@
+size 10 6 7
+origin 0 0 0
+foundation sandstone
+steps 6 7 8
+step sandstone_stairs[facing=north]
+villagers 7 1 1
+key . air
+key # cobblestone
+key = sandstone
+key % cut_sandstone
+key & glass_pane[north=true,south=true]
+key * smooth_stone_slab
+key + sandstone_stairs[facing=west]
+key o oak_fence
+key x sandstone_stairs[facing=north]
+key X oak_pressure_plate
+key O glass_pane[east=true,west=true]
+key H chest[facing=south,type=single]
+key T furnace[facing=south]
+key L lava
+key A smooth_stone_slab[type=double]
+key B iron_bars[north=true]
+key C iron_bars[north=true,south=true]
+layer
+|##########
+|##########
+|##########
+|##########
+|##########
+|##########
+|##########
+layer
+|=%%=.o...o
+|%.......A.
+|%..%......
+|%...%%#...
+|%+o...####
+|%%x..H#LL#
+|=%%%%%####
+layer
+|=%%=.o...o
+|%.........
+|&..%......
+|%...%%T...
+|&.X...#..B
+|%.....#..C
+|=%O%O%####
+layer
+|=%%=.o...o
+|%..%......
+|%..%......
+|%...%%T...
+|%.....####
+|%.....####
+|=%%%%%####
+layer
+|=##=######
+|##########
+|##########
+|##########
+|##########
+|##########
+|=#########
+layer
+|**********
+|*........*
+|*........*
+|*........*
+|*........*
+|*........*
+|**********

@@ -1,0 +1,8 @@
+{
+  "type": "legacystructures:hub",
+  "generator": {
+    "type": "legacystructures:legacy",
+    "kind": "hub",
+    "biome": "minecraft:the_void"
+  }
+}

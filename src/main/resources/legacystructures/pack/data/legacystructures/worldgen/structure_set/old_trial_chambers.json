@@ -1,0 +1,1 @@
+{"placement":{"type":"minecraft:random_spread","salt":23450045,"spacing":34,"separation":12,"exclusion_zone":{"chunk_count":10,"other_set":"minecraft:trial_chambers"}},"structures":[{"structure":"legacystructures:trial_chambers_23w45a","weight":1},{"structure":"legacystructures:trial_chambers_1_20_6","weight":1},{"structure":"legacystructures:trial_chambers_1_21_1","weight":1}]}

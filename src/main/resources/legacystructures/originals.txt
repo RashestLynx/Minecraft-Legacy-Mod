@@ -473,3 +473,101 @@ data/minecraft/worldgen/template_pool/village/potato/zombie/villagers.json data/
 version 25w14craftmine 0f3ed2e39938ccd178981f34f3f62ab7d08b399c 35777365
 data/minecraft/structure/mine_exits/exit_01.nbt data/legacystructures/structure/mine_exits/exit_01.nbt
 data/minecraft/structure/mines/start_platform.nbt data/legacystructures/structure/mines/start_platform.nbt
+# Everything below keeps the version in its name, so that several versions of a structure can exist next to each other.
+# "rename" moves names that start with the first word, "all" takes every file in a folder.
+version 1.13.2 30bfe37a8db404db11c7edf02cb5165817afb4d9 16089640
+data/minecraft/loot_tables/chests/village_blacksmith.json data/legacystructures/loot_table/chests/village_blacksmith.json
+version 18w48a 8c2c778a22201836bf482a8ed06e1b1f994c61e3 17277668
+rename village/ 18w48a/village/
+all data/minecraft/structures/village/ data/legacystructures/structure/18w48a/village/
+version 18w50a 865a610fe77eb9d2fea48de1a02229526a391249 17751566
+rename village/ 18w50a/village/
+all data/minecraft/structures/village/common/ data/legacystructures/structure/18w50a/village/common/
+all data/minecraft/structures/village/desert/ data/legacystructures/structure/18w50a/village/desert/
+all data/minecraft/structures/village/savanna/ data/legacystructures/structure/18w50a/village/savanna/
+all data/minecraft/structures/village/snowy/ data/legacystructures/structure/18w50a/village/snowy/
+all data/minecraft/structures/village/taiga/ data/legacystructures/structure/18w50a/village/taiga/
+version 20w16a 5edab2c289420b7201b8f780c2dc4669b77fcd1e 16862847
+rename bastion/ 20w16a/bastion/
+all data/minecraft/structures/bastion/ data/legacystructures/structure/20w16a/bastion/
+version 20w06a cb31534291e7e126f323cdc6596d481cc09753f5 15826799
+data/minecraft/structures/nether_fossils/fossil_1.nbt data/legacystructures/structure/20w06a/nether_fossils/fossil_1.nbt
+data/minecraft/structures/nether_fossils/fossil_11.nbt data/legacystructures/structure/20w06a/nether_fossils/fossil_11.nbt
+version 22w13a 1156e606bb7272bb1972e3f2ee7c3a498e1bfb6c 21081913
+rename ancient_city/ 22w13a/ancient_city/
+all data/minecraft/structures/ancient_city/ data/legacystructures/structure/22w13a/ancient_city/
+version 23w12a ae5c2b421148e263f81720a1d5d14fbc3db45f53 23573985
+rename trail_ruins/ 23w12a/trail_ruins/
+rename trail_ruins_suspicious_sand 23w12a/trail_ruins_suspicious_sand
+rename archaeology/ 23w12a/archaeology/
+all data/minecraft/structures/trail_ruins/ data/legacystructures/structure/23w12a/trail_ruins/
+all data/minecraft/worldgen/template_pool/trail_ruins/ data/legacystructures/worldgen/template_pool/23w12a/trail_ruins/
+data/minecraft/loot_tables/archaeology/trail_ruins.json data/legacystructures/loot_table/23w12a/archaeology/trail_ruins.json
+data/minecraft/worldgen/processor_list/trail_ruins_suspicious_sand.json data/legacystructures/worldgen/processor_list/23w12a/trail_ruins_suspicious_sand.json
+data/minecraft/worldgen/structure/trail_ruins.json data/legacystructures/worldgen/structure/trail_ruins_23w12a.json
+version 23w45a 265ca2072f7c3a9e0dae8c4abe223431089d9980 24339738
+rename trial_chambers/ 23w45a/trial_chambers/
+rename trial_chambers_copper_bulb_degradation 23w45a/trial_chambers_copper_bulb_degradation
+all data/minecraft/structures/trial_chambers/ data/legacystructures/structure/23w45a/trial_chambers/
+all data/minecraft/datapacks/update_1_21/data/minecraft/worldgen/template_pool/trial_chambers/ data/legacystructures/worldgen/template_pool/23w45a/trial_chambers/
+data/minecraft/datapacks/update_1_21/data/minecraft/worldgen/processor_list/trial_chambers_copper_bulb_degradation.json data/legacystructures/worldgen/processor_list/23w45a/trial_chambers_copper_bulb_degradation.json
+data/minecraft/datapacks/update_1_21/data/minecraft/worldgen/structure/trial_chambers.json data/legacystructures/worldgen/structure/trial_chambers_23w45a.json
+version 1.20.6 05b6f1c6b46a29d6ea82b4e0d42190e42402030f 26565641
+rename trial_chambers/ 1_20_6/trial_chambers/
+rename trial_chambers_copper_bulb_degradation 1_20_6/trial_chambers_copper_bulb_degradation
+all data/minecraft/structures/trial_chambers/ data/legacystructures/structure/1_20_6/trial_chambers/
+all data/minecraft/datapacks/update_1_21/data/minecraft/worldgen/template_pool/trial_chambers/ data/legacystructures/worldgen/template_pool/1_20_6/trial_chambers/
+data/minecraft/datapacks/update_1_21/data/minecraft/worldgen/processor_list/trial_chambers_copper_bulb_degradation.json data/legacystructures/worldgen/processor_list/1_20_6/trial_chambers_copper_bulb_degradation.json
+data/minecraft/datapacks/update_1_21/data/minecraft/worldgen/structure/trial_chambers.json data/legacystructures/worldgen/structure/trial_chambers_1_20_6.json
+version 1.21.1 30c73b1c5da787909b2f73340419fdf13b9def88 26836906
+rename trial_chambers/ 1_21_1/trial_chambers/
+rename trial_chambers_copper_bulb_degradation 1_21_1/trial_chambers_copper_bulb_degradation
+all data/minecraft/structure/trial_chambers/ data/legacystructures/structure/1_21_1/trial_chambers/
+all data/minecraft/worldgen/template_pool/trial_chambers/ data/legacystructures/worldgen/template_pool/1_21_1/trial_chambers/
+data/minecraft/worldgen/processor_list/trial_chambers_copper_bulb_degradation.json data/legacystructures/worldgen/processor_list/1_21_1/trial_chambers_copper_bulb_degradation.json
+data/minecraft/worldgen/structure/trial_chambers.json data/legacystructures/worldgen/structure/trial_chambers_1_21_1.json
+version 26.3-snapshot-2 647abf5c48ac9211f7fa26b137519880b36b20a8 40321754
+rename abandoned_camp/ 26_3_snapshot_2/abandoned_camp/
+all data/minecraft/structure/abandoned_camp/ data/legacystructures/structure/26_3_snapshot_2/abandoned_camp/
+all data/minecraft/worldgen/template_pool/abandoned_camp/ data/legacystructures/worldgen/template_pool/26_3_snapshot_2/abandoned_camp/
+data/minecraft/worldgen/structure/abandoned_camp_bamboo_jungle.json data/legacystructures/worldgen/structure/abandoned_camp_bamboo_jungle_26_3_snapshot_2.json
+data/minecraft/worldgen/structure/abandoned_camp_birch_forest.json data/legacystructures/worldgen/structure/abandoned_camp_birch_forest_26_3_snapshot_2.json
+data/minecraft/worldgen/structure/abandoned_camp_cherry_grove.json data/legacystructures/worldgen/structure/abandoned_camp_cherry_grove_26_3_snapshot_2.json
+data/minecraft/worldgen/structure/abandoned_camp_dappled_forest.json data/legacystructures/worldgen/structure/abandoned_camp_dappled_forest_26_3_snapshot_2.json
+data/minecraft/worldgen/structure/abandoned_camp_flower_forest.json data/legacystructures/worldgen/structure/abandoned_camp_flower_forest_26_3_snapshot_2.json
+data/minecraft/worldgen/structure/abandoned_camp_forest.json data/legacystructures/worldgen/structure/abandoned_camp_forest_26_3_snapshot_2.json
+data/minecraft/worldgen/structure/abandoned_camp_meadow.json data/legacystructures/worldgen/structure/abandoned_camp_meadow_26_3_snapshot_2.json
+data/minecraft/worldgen/structure/abandoned_camp_old_growth_birch_forest.json data/legacystructures/worldgen/structure/abandoned_camp_old_growth_birch_forest_26_3_snapshot_2.json
+data/minecraft/worldgen/structure/abandoned_camp_old_growth_pine_taiga.json data/legacystructures/worldgen/structure/abandoned_camp_old_growth_pine_taiga_26_3_snapshot_2.json
+data/minecraft/worldgen/structure/abandoned_camp_old_growth_spruce_taiga.json data/legacystructures/worldgen/structure/abandoned_camp_old_growth_spruce_taiga_26_3_snapshot_2.json
+data/minecraft/worldgen/structure/abandoned_camp_pale_garden.json data/legacystructures/worldgen/structure/abandoned_camp_pale_garden_26_3_snapshot_2.json
+data/minecraft/worldgen/structure/abandoned_camp_savanna.json data/legacystructures/worldgen/structure/abandoned_camp_savanna_26_3_snapshot_2.json
+data/minecraft/worldgen/structure/abandoned_camp_snowy_taiga.json data/legacystructures/worldgen/structure/abandoned_camp_snowy_taiga_26_3_snapshot_2.json
+data/minecraft/worldgen/structure/abandoned_camp_sparse_jungle.json data/legacystructures/worldgen/structure/abandoned_camp_sparse_jungle_26_3_snapshot_2.json
+data/minecraft/worldgen/structure/abandoned_camp_swamp.json data/legacystructures/worldgen/structure/abandoned_camp_swamp_26_3_snapshot_2.json
+data/minecraft/worldgen/structure/abandoned_camp_taiga.json data/legacystructures/worldgen/structure/abandoned_camp_taiga_26_3_snapshot_2.json
+data/minecraft/worldgen/structure/abandoned_camp_windswept_forest.json data/legacystructures/worldgen/structure/abandoned_camp_windswept_forest_26_3_snapshot_2.json
+data/minecraft/worldgen/structure/abandoned_camp_wooded_badlands.json data/legacystructures/worldgen/structure/abandoned_camp_wooded_badlands_26_3_snapshot_2.json
+version 26.2-snapshot-1 9bbe51129f60dd895f2a143c3eacc22ca148ba81 38525833
+all data/minecraft/structure/spring/ data/legacystructures/structure/26_2_snapshot_1/spring/
+version 26w14a 49040e0696c6ade6606645f0065f7aed34ce53d0 42250368
+all data/minecraft/structure/herding/ data/legacystructures/structure/herding/
+version 16w43a 70449cf6d3f1f068ef7269d49ccdecd18e3a4712 9255644
+assets/minecraft/structures/mansion/room_template.nbt data/legacystructures/structure/16w43a/mansion/room_template.nbt
+version 20w14infinite cc5cb23748614a6396ffb77427b4f11f4b6ae99b 16707275
+data/minecraft/structures/9x9.nbt data/legacystructures/structure/9x9.nbt
+data/minecraft/structures/b_center.nbt data/legacystructures/structure/b_center.nbt
+data/minecraft/structures/b_legs.nbt data/legacystructures/structure/b_legs.nbt
+data/minecraft/structures/b_side.nbt data/legacystructures/structure/b_side.nbt
+data/minecraft/structures/command.com.nbt data/legacystructures/structure/command.com.nbt
+data/minecraft/structures/content.nbt data/legacystructures/structure/content.nbt
+data/minecraft/structures/desire.nbt data/legacystructures/structure/desire.nbt
+data/minecraft/structures/house_of_bob.nbt data/legacystructures/structure/house_of_bob.nbt
+data/minecraft/structures/llama.nbt data/legacystructures/structure/llama.nbt
+version 25w14craftmine 0f3ed2e39938ccd178981f34f3f62ab7d08b399c 35777365
+all data/minecraft/structure/hub/ data/legacystructures/structure/hub/
+data/minecraft/structure/mines/dirty_ice_ball.nbt data/legacystructures/structure/mines/dirty_ice_ball.nbt
+data/minecraft/structure/mines/dirty_ice_ball_fox.nbt data/legacystructures/structure/mines/dirty_ice_ball_fox.nbt
+data/minecraft/structure/mines/dirty_ice_ball_golems.nbt data/legacystructures/structure/mines/dirty_ice_ball_golems.nbt
+data/minecraft/structure/mines/space_igloo.nbt data/legacystructures/structure/mines/space_igloo.nbt
+data/minecraft/structure/mines/warden_arena.nbt data/legacystructures/structure/mines/warden_arena.nbt

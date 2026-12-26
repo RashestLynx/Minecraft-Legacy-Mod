@@ -133,18 +133,77 @@ public final class Exporter implements ModInitializer {
 		whole("wool_desert_pyramid", DESERT, 12);
 		whole("early_fortress", NETHER, 8);
 		whole("plank_mineshaft", DEEP, 10);
+		whole("old_mineshaft", DEEP, 10);
+		for (String style : List.of("plains", "desert", "savanna", "taiga")) parts("village_" + style + "_1_13", style.equals("desert") ? DESERT : SURFACE, 24);
+		parts("village_plains_18w48a", SURFACE, 24);
+		for (String style : List.of("desert", "savanna", "snowy", "taiga")) parts("village_" + style + "_18w50a", style.equals("desert") ? DESERT : SURFACE, 24);
+		for (String part : List.of("units", "hoglin_stable", "treasure", "bridge")) parts("bastion_" + part + "_20w16a", NETHER, 6);
+		parts("ancient_city_22w13a", DEEP, 10);
+		parts("warden_arena", DEEP, 4);
+		parts("trail_ruins_23w12a", SURFACE, 16);
+		for (String version : List.of("23w45a", "1_20_6", "1_21_1")) parts("trial_chambers_" + version, DEEP, 8);
+		for (String name : structures("abandoned_camp_")) parts(name, SURFACE, 6);
+		templates("nether_fossil_20w06a", true, "20w06a/nether_fossils/fossil_1", "20w06a/nether_fossils/fossil_11");
+		templates("dirty_ice_ball", true, "mines/dirty_ice_ball", "mines/dirty_ice_ball_fox", "mines/dirty_ice_ball_golems");
+		templates("space_igloo", true, "mines/space_igloo");
+		templates("sulfur_spring", true, structureFiles("26_2_snapshot_1/spring/"));
+		// The worlds that repeat are exported as one period, the others from the first to the last chunk that has something.
+		dimension("perfection", 0, 0, 4, 4);
+		dimension("llama", 0, 0, 0, 0);
+		dimension("terminal", -2, -2, 4, 4);
+		dimension("isolation", -2, -2, 3, 3);
+		dimension("missing", -3, -4, 3, 2);
+		dimension("content", 0, 0, 2, 2);
+		dimension("hub", -6, -6, 6, 6);
+		bridges();
 		whole("surface_stronghold", SURFACE, 6);
 		whole("portatol_buried", "ruined_portatol", "UNDERGROUND", DEEP, 12);
 		whole("portatol_surface", "ruined_portatol", "ON_LAND_SURFACE", SURFACE, 28);
 		whole("portatol_half_buried", "ruined_portatol", "PARTLY_BURIED", SURFACE, 14);
 		whole("portatol_ocean", "ruined_portatol", "ON_OCEAN_FLOOR", SEA, 14);
 		whole("portatol_mountain", "ruined_portatol", "IN_MOUNTAIN", DEEP, 14);
-		fossils();
+		features("quartz_fossil", 64);
+		features("tuff_geode", 48);
 		library();
 		VirtualLevel pod = virtual(END);
 		server.registryAccess().lookupOrThrow(Registries.FEATURE).getOrThrow(ResourceKey.create(Registries.FEATURE, LegacyStructures.id("lunar_base"))).value()
 				.place(pod.level, generator(END), RandomSource.create(0), BlockPos.ZERO);
 		save("lunar_pod", pod, new BlockPos(0, GROUND, 0));
+	}
+
+	private List<String> structures(String start) {
+		return server.registryAccess().lookupOrThrow(Registries.STRUCTURE).listElementIds().map(ResourceKey::identifier)
+				.filter(id -> id.getNamespace().equals(LegacyStructures.ID) && id.getPath().startsWith(start)).map(Identifier::getPath).sorted().toList();
+	}
+
+	private String[] structureFiles(String folder) {
+		return level.getStructureTemplateManager().listTemplates().filter(id -> id.getNamespace().equals(LegacyStructures.ID) && id.getPath().startsWith(folder))
+				.map(Identifier::getPath).sorted().toArray(String[]::new);
+	}
+
+	/** Single files, in all four directions or only as they are. The place of the first corner is 0, 0, 0. */
+	private void templates(String name, boolean rotate, String... files) {
+		JsonArray variants = new JsonArray();
+		for (String file : files) {
+			StructureTemplate template = level.getStructureTemplateManager().getOrEmpty(LegacyStructures.id(file));
+			for (Rotation rotation : rotate ? Rotation.values() : new Rotation[] {Rotation.NONE}) {
+				VirtualLevel target = virtual(World.of(-64));
+				StructurePlaceSettings settings = new StructurePlaceSettings().setRotation(rotation);
+				BoundingBox box = template.getBoundingBox(settings, BlockPos.ZERO);
+				BlockPos corner = new BlockPos(-box.minX(), 0, -box.minZ());
+				if (name.contains("fossil")) settings.addProcessor(net.minecraft.world.level.levelgen.structure.templatesystem.BlockIgnoreProcessor.STRUCTURE_AND_AIR);
+				template.placeInWorld(target.level, corner, corner, settings, RandomSource.create(0), 2);
+				String key = "template/" + file + "/" + rotation.getSerializedName();
+				save(key, target, BlockPos.ZERO);
+				JsonObject layout = new JsonObject();
+				JsonArray list = new JsonArray();
+				list.add(part(key, BlockPos.ZERO, template.getBoundingBox(settings, corner)));
+				layout.add("pieces", list);
+				variants.add(layout);
+			}
+		}
+		layouts.add(name, variants);
+		LegacyStructures.LOGGER.info("{}: {}", name, variants.size());
 	}
 
 	private Holder<Structure> structure(String name) {
@@ -234,6 +293,8 @@ public final class Exporter implements ModInitializer {
 			if (name.equals("colosseum") || name.equals("small_portal_statue")) start = generate(name, DEEP, seed);
 			else start = generate(name, world, seed);
 			if (start == null || start.getPieces().isEmpty()) continue;
+			// Overrun villages are rare, and would need their own copy of every building.
+			if (name.endsWith("_1_13") && (boolean) field(start.getPieces().getFirst(), "zombies")) continue;
 			boolean basement = start.getPieces().stream().anyMatch(piece -> piece instanceof TemplateStructurePiece t && template(t).endsWith("bottom"));
 			JsonArray list = new JsonArray();
 			for (StructurePiece piece : start.getPieces()) {
@@ -258,7 +319,7 @@ public final class Exporter implements ModInitializer {
 				} else {
 					String building = (String) field(piece, "building");
 					Direction direction = piece.getOrientation();
-					key = (world == DESERT ? "old_desert_village/" : "old_village/") + building + "/" + direction.getSerializedName();
+					key = "old_village/" + field(piece, "style").toString().toLowerCase(java.util.Locale.ROOT) + "/" + building + "/" + direction.getSerializedName();
 					extra.addProperty("road", building.equals("road"));
 				}
 				if (!key.contains("/road/") && !pieces.has(key)) {
@@ -303,15 +364,72 @@ public final class Exporter implements ModInitializer {
 		throw new NoSuchFieldException(object.getClass() + "." + name);
 	}
 
-	private void fossils() {
+	/** Everything that the generator of a dimension puts into these chunks, cut at their borders. */
+	private void dimension(String name, int minX, int minZ, int maxX, int maxZ) throws ReflectiveOperationException {
+		VirtualLevel target = virtual(World.of(-64));
+		for (int x = minX - 2; x <= maxX + 2; x++) for (int z = minZ - 2; z <= maxZ + 2; z++) decorate(name, target, new ChunkPos(x, z));
+		BoundingBox box = new BoundingBox(minX * 16, 0, minZ * 16, maxX * 16 + 15, 255, maxZ * 16 + 15);
+		target.placed.keySet().removeIf(pos -> !box.isInside(pos));
+		target.blockEntities.keySet().removeIf(pos -> !box.isInside(pos));
+		target.entities.removeIf(entity -> !box.isInside(entity.blockPosition()));
+		only(name, target, box);
+	}
+
+	private static void decorate(String name, VirtualLevel target, ChunkPos chunk) throws ReflectiveOperationException {
+		boolean hub = name.equals("hub");
+		Class<?> type = Class.forName("legacystructures.dimension." + (hub ? "Hub" : "EasterEggs"));
+		Class<?> kinds = Class.forName("legacystructures.dimension.LegacyChunkGenerator$Kind");
+		var place = hub ? type.getDeclaredMethod("place", net.minecraft.world.level.WorldGenLevel.class, ChunkPos.class)
+				: type.getDeclaredMethod("place", kinds, net.minecraft.world.level.WorldGenLevel.class, ChunkPos.class);
+		place.setAccessible(true);
+		if (hub) {
+			place.invoke(null, target.level, chunk);
+			return;
+		}
+		for (Object kind : kinds.getEnumConstants()) if (((Enum<?>) kind).name().equalsIgnoreCase(name)) place.invoke(null, kind, target.level, chunk);
+	}
+
+	private void only(String name, VirtualLevel target, BoundingBox box) {
+		String key = name + "/0";
+		save(key, target, BlockPos.ZERO);
+		JsonObject layout = new JsonObject();
+		JsonArray list = new JsonArray(), variants = new JsonArray();
+		list.add(part(key, BlockPos.ZERO, box));
+		layout.add("pieces", list);
+		variants.add(layout);
+		layouts.add(name, variants);
+		LegacyStructures.LOGGER.info("{}: {} blocks", name, target.placed.size());
+	}
+
+	/** The tower of every chunk, and the halves of its four bridges. */
+	private void bridges() {
+		record Part(String name, String file, int x, int y, int z, Rotation rotation) {
+		}
+		for (Part part : List.of(new Part("bridges_north", "b_side", 10, 128, 4, Rotation.CLOCKWISE_180), new Part("bridges_south", "b_side", 5, 128, 11, Rotation.NONE),
+				new Part("bridges_west", "b_side", 4, 128, 5, Rotation.CLOCKWISE_90), new Part("bridges_east", "b_side", 11, 128, 10, Rotation.COUNTERCLOCKWISE_90),
+				new Part("bridges", "b_center", 5, 128, 5, Rotation.NONE))) {
+			VirtualLevel target = virtual(World.of(-64));
+			StructurePlaceSettings settings = new StructurePlaceSettings().setRotation(part.rotation);
+			if (part.name.equals("bridges")) for (int y = 0; y < 128; y += 4) file(target, "b_legs", new BlockPos(5, y, 5), settings);
+			file(target, part.file, new BlockPos(part.x, part.y, part.z), settings);
+			only(part.name, target, new BoundingBox(0, 0, 0, 15, 255, 15));
+		}
+	}
+
+	private void file(VirtualLevel target, String name, BlockPos pos, StructurePlaceSettings settings) {
+		level.getStructureTemplateManager().getOrEmpty(LegacyStructures.id(name)).placeInWorld(target.level, pos, pos, settings, RandomSource.create(0), 2);
+	}
+
+	/** Features stand at a height of 100, with ground above and below. */
+	private void features(String name, int count) {
 		var feature = server.registryAccess().lookupOrThrow(Registries.FEATURE)
-				.getOrThrow(ResourceKey.create(Registries.FEATURE, LegacyStructures.id("quartz_fossil"))).value();
+				.getOrThrow(ResourceKey.create(Registries.FEATURE, LegacyStructures.id(name))).value();
 		JsonArray variants = new JsonArray();
-		for (int seed = 0; seed < 64; seed++) {
+		for (int seed = 0; seed < count; seed++) {
 			VirtualLevel target = virtual(DEEP);
 			feature.place(target.level, generator(DEEP), RandomSource.create(seed * 7919L), new BlockPos(0, 100, 0));
 			if (target.placed.isEmpty()) continue;
-			String key = "quartz_fossil/" + variants.size();
+			String key = name + "/" + variants.size();
 			save(key, target, BlockPos.ZERO);
 			JsonObject layout = new JsonObject();
 			JsonArray list = new JsonArray();
@@ -319,7 +437,7 @@ public final class Exporter implements ModInitializer {
 			layout.add("pieces", list);
 			variants.add(layout);
 		}
-		layouts.add("quartz_fossil", variants);
+		layouts.add(name, variants);
 	}
 
 	private void library() {

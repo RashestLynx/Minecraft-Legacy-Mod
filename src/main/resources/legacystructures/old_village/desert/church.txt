@@ -1,0 +1,140 @@
+size 5 12 9
+origin 0 0 0
+foundation sandstone
+steps 2
+step sandstone_stairs[facing=north]
+villagers 2 2 1
+key . air
+key # cobblestone
+key = glass_pane[north=true,south=true]
+key % sandstone_stairs[facing=north]
+key & sandstone_stairs[facing=west]
+key * wall_torch[facing=east]
+key + oak_door[facing=north,half=lower,hinge=left]
+key o oak_door[facing=north,half=upper,hinge=left]
+key x glass_pane[east=true,west=true]
+key X wall_torch[facing=north]
+key O wall_torch[facing=south]
+key H ladder[facing=west]
+key T sandstone_stairs[facing=east]
+key L wall_torch[facing=west]
+layer
+| ###
+| ###
+| ###
+| ###
+|#####
+|#####
+|#####
+|#####
+| ###
+layer
+| #+#
+|#...#
+|#...#
+|#..H#
+|#...#
+|#%.%#
+|##%##
+|#####
+| ###
+layer
+| #o#
+|#...#
+|=...=
+|#..H#
+|#...#
+|#...#
+|#...#
+|#&.T#
+| ###
+layer
+| ###
+|#...#
+|=...=
+|#..H#
+|#...#
+|#...#
+|=...=
+|#...#
+| #x#
+layer
+|#####
+|#####
+|#####
+|###H#
+|#####
+|# X #
+|#* L#
+|# O #
+| ###
+layer
+| ###
+|#...#
+|#...#
+|#..H#
+| ###
+| ###
+| ###
+| ###
+|
+layer
+| #x#
+|#...#
+|=...=
+|#..H#
+| #x#
+|
+|
+|
+|
+layer
+| #x#
+|#...#
+|=...=
+|#..H#
+| #x#
+|
+|
+|
+|
+layer
+| ###
+|#...#
+|#...#
+|#..H#
+| ###
+|
+|
+|
+|
+layer
+|#####
+|#####
+|#####
+|###H#
+|#####
+|
+|
+|
+|
+layer
+| ###
+|#   #
+|#   #
+|#   #
+| ###
+|
+|
+|
+|
+layer
+|  #
+|
+|#   #
+|
+|  #
+|
+|
+|
+|

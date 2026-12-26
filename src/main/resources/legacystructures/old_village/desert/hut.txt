@@ -1,0 +1,42 @@
+size 5 6 5
+origin 0 0 0
+foundation sandstone
+steps 2
+step sandstone_stairs[facing=north]
+villagers 1 2 1
+key . air
+key # sandstone
+key = cut_sandstone
+key % glass_pane[north=true,south=true]
+key & glass_pane[east=true,west=true]
+key * wall_torch[facing=north]
+layer
+|#####
+|#####
+|#####
+|#####
+|#####
+layer
+|#= =#
+|=...=
+|=...=
+|=...=
+|#===#
+layer
+|#= =#
+|=...=
+|%...%
+|=...=
+|#=&=#
+layer
+|#===#
+|=.*.=
+|=...=
+|=...=
+|#===#
+layer
+|#####
+|#===#
+|#===#
+|#===#
+|#####

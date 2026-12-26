@@ -1,0 +1,1 @@
+{"type":"minecraft:jigsaw","spawn_overrides":{},"biomes":"#minecraft:has_structure/bastion_remnant","step":"surface_structures","start_pool":"legacystructures:20w16a/bastion/bridge/start","size":20,"max_distance_from_center":80,"start_height":{"absolute":33},"use_expansion_hack":false}

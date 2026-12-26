@@ -34,17 +34,18 @@ import net.minecraft.world.level.storage.loot.BuiltInLootTables;
 /** One of Mojang's structure files, see {@link legacystructures.originals.Originals}. */
 public class OriginalPiece extends TemplateStructurePiece {
 	public OriginalPiece(StructureTemplateManager templates, Identifier template, BlockPos position, Rotation rotation, BlockPos pivot) {
-		super(LegacyStructures.ORIGINAL_PIECE, 0, templates, template, template.toString(), settings(rotation, pivot), position);
+		super(LegacyStructures.ORIGINAL_PIECE, 0, templates, template, template.toString(), settings(template, rotation, pivot), position);
 	}
 
 	public OriginalPiece(StructureTemplateManager templates, CompoundTag tag) {
-		super(LegacyStructures.ORIGINAL_PIECE, tag, templates, location -> settings(
+		super(LegacyStructures.ORIGINAL_PIECE, tag, templates, location -> settings(location,
 				tag.read("Rot", Rotation.LEGACY_CODEC).orElse(Rotation.NONE), tag.read("Pivot", BlockPos.CODEC).orElse(BlockPos.ZERO)));
 	}
 
-	private static StructurePlaceSettings settings(Rotation rotation, BlockPos pivot) {
+	private static StructurePlaceSettings settings(Identifier template, Rotation rotation, BlockPos pivot) {
+		boolean keepsAir = template.getPath().contains("nether_fossils/");
 		return new StructurePlaceSettings().setRotation(rotation).setRotationPivot(pivot)
-				.addProcessor(BlockIgnoreProcessor.STRUCTURE_BLOCK).setLiquidSettings(LiquidSettings.IGNORE_WATERLOGGING);
+				.addProcessor(keepsAir ? BlockIgnoreProcessor.STRUCTURE_AND_AIR : BlockIgnoreProcessor.STRUCTURE_BLOCK).setLiquidSettings(LiquidSettings.IGNORE_WATERLOGGING);
 	}
 
 	@Override

@@ -24,6 +24,7 @@ final class Layout {
 
 	int width, height, depth;
 	String foundation;
+	String step = "cobblestone_stairs[facing=north]";
 	Villagers villagers;
 	final List<Integer> steps = new ArrayList<>();
 	final List<Voxel> voxels = new ArrayList<>();
@@ -78,6 +79,7 @@ final class Layout {
 				case "steps" -> {
 					for (int x : ints(line)) layout.steps.add(x);
 				}
+				case "step" -> layout.step = part[1];
 				case "villagers" -> {
 					int[] v = ints(line);
 					layout.villagers = new Villagers(v[0], v[1], v[2]);
@@ -88,7 +90,8 @@ final class Layout {
 		}
 		// The original only supports the main part of the butcher's shop, not its garden, and the
 		// large house is L-shaped.
-		int foundationDepth = switch (name) {
+		String building = name.substring(name.indexOf('/') + 1);
+		int foundationDepth = switch (building) {
 			case "butcher" -> 5;
 			case "large_house" -> 11;
 			default -> layout.depth;
@@ -96,7 +99,7 @@ final class Layout {
 		if (layout.foundation != null) {
 			for (int fz = 0; fz < foundationDepth; fz++) {
 				for (int fx = 0; fx < layout.width; fx++) {
-					if (!name.equals("large_house") || fz < 5 || fx >= 2) layout.footprint.add(new int[] {fx, fz});
+					if (!building.equals("large_house") || fz < 5 || fx >= 2) layout.footprint.add(new int[] {fx, fz});
 				}
 			}
 		}

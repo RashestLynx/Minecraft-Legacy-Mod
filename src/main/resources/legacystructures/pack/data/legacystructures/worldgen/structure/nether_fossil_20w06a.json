@@ -1,0 +1,7 @@
+{
+  "type": "legacystructures:old_nether_fossil",
+  "biomes": "#minecraft:has_structure/nether_fossil",
+  "spawn_overrides": {},
+  "step": "underground_decoration",
+  "terrain_adaptation": "beard_thin"
+}

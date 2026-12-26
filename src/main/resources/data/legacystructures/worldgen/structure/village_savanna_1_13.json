@@ -1,0 +1,7 @@
+{
+  "type": "legacystructures:old_village",
+  "biomes": "minecraft:savanna",
+  "spawn_overrides": {},
+  "step": "surface_structures",
+  "style": "savanna"
+}
