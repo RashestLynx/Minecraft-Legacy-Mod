@@ -190,7 +190,8 @@ export function startBooks() {
     for (const player of world.getAllPlayers()) {
       const { location, dimension } = player;
       if (location.y < dimension.heightRange.min || location.y >= dimension.heightRange.max || !isLoaded(dimension, location.x, location.z)) continue;
-      const block = dimension.getBlock(location);
+      // At some heights the game puts the feet a tiny bit below the floor.
+      const block = dimension.getBlock({ ...location, y: location.y + 0.01 });
       if (block?.typeId !== PORTAL) {
         inside.delete(player.id);
         continue;
