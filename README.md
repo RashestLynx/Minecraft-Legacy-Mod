@@ -16,6 +16,13 @@ Brings back structures Mojang removed or changed. For Minecraft Java Edition (Fa
 The Bedrock download has every structure of the Java version. There is also a
 [smaller one without Mojang's own files](https://github.com/RashestLynx/Minecraft-Mods/raw/main/legacy-structures/downloads/legacy-structures-bedrock-1.1.1.mcaddon). Install only one of the two.
 
+## What's new
+
+- **Java 1.2.1:** `/locate` no longer freezes the game when you look for a structure that is turned off in the settings. It now says right away that it could not find one.
+- **Bedrock 1.1.1:** the portal home now works in the Easter egg dimensions `ant` and `last page`. Before, you could get stuck there.
+
+Already have the mod? Download the new version above to get the fix.
+
 ## Bedrock Edition
 
 Open the `.mcaddon` file with Minecraft, then turn on "Legacy Structures" under Behavior Packs when you create a world. No experiments are needed.
