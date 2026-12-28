@@ -21,6 +21,8 @@ The Bedrock download has every structure of the Java version. There is also a
 - **Java 1.2.1:** `/locate` no longer freezes the game when you look for a structure that is turned off in the settings. It now says right away that it could not find one.
 - **Bedrock 1.1.1:** the portal home now works in the Easter egg dimensions `ant` and `last page`. Before, you could get stuck there.
 
+**[Watch both fixes in a 23-second Short](https://www.youtube.com/shorts/B9Orw1kVdDY)**
+
 Already have the mod? Download the new version above to get the fix.
 
 ## Bedrock Edition
