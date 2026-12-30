@@ -10,20 +10,32 @@ Brings back structures Mojang removed or changed. For Minecraft Java Edition (Fa
 
 | Edition | Download | For |
 |---|---|---|
-| **Java** | **[legacy-structures-1.2.1.jar](https://github.com/RashestLynx/Minecraft-Legacy-Mod/raw/main/downloads/legacy-structures-1.2.1.jar)** | Minecraft 26.4.1 with [Fabric Loader](https://fabricmc.net/use/installer/) and [Fabric API](https://modrinth.com/mod/fabric-api) |
-| **Bedrock** | **[legacy-structures-bedrock-full-1.1.1.mcaddon](https://github.com/RashestLynx/Minecraft-Legacy-Mod/raw/main/downloads/legacy-structures-bedrock-full-1.1.1.mcaddon)** | Minecraft 1.26.70 or newer |
+| **Java** | **[legacy-structures-1.3.0.jar](https://github.com/RashestLynx/Minecraft-Legacy-Mod/raw/main/downloads/legacy-structures-1.3.0.jar)** | Minecraft 26.4.1 with [Fabric Loader](https://fabricmc.net/use/installer/) and [Fabric API](https://modrinth.com/mod/fabric-api) |
+| **Bedrock** | **[legacy-structures-bedrock-full-1.2.0.mcaddon](https://github.com/RashestLynx/Minecraft-Legacy-Mod/raw/main/downloads/legacy-structures-bedrock-full-1.2.0.mcaddon)** | Minecraft 1.26.70 or newer |
 
 The Bedrock download has every structure of the Java version. There is also a
-[smaller one without Mojang's own files](https://github.com/RashestLynx/Minecraft-Legacy-Mod/raw/main/downloads/legacy-structures-bedrock-1.1.1.mcaddon). Install only one of the two.
+[smaller one without Mojang's own files](https://github.com/RashestLynx/Minecraft-Legacy-Mod/raw/main/downloads/legacy-structures-bedrock-1.2.0.mcaddon). Install only one of the two.
 
 ## What's new
+
+**Java 1.3.0 and Bedrock 1.2.0:** three more structures from 2010 that Minecraft removed, in new worlds.
+
+- **Cut-off pyramid:** the very first brick pyramid, flat at the build limit with a hole in the middle.
+- **Cave pyramid:** a brick pyramid with caves running through it.
+- **Void monolith:** a monolith with only the void under it. You can fall out of the world there.
+- Monoliths now have the caves, ores, dirt and gravel of June 2010.
+
+The Bedrock version of these was only tested in a simulated world so far. If something is wrong, the version before it is still in
+[downloads](https://github.com/RashestLynx/Minecraft-Legacy-Mod/tree/main/downloads).
+
+Before that:
 
 - **Java 1.2.1:** `/locate` no longer freezes the game when you look for a structure that is turned off in the settings. It now says right away that it could not find one.
 - **Bedrock 1.1.1:** the portal home now works in the Easter egg dimensions `ant` and `last page`. Before, you could get stuck there.
 
 **[Watch both fixes in a 23-second Short](https://www.youtube.com/shorts/B9Orw1kVdDY)**
 
-Already have the mod? Download the new version above to get the fix.
+Already have the mod? Download the new version above.
 
 ## Bedrock Edition
 
