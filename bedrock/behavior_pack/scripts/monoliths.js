@@ -1,4 +1,5 @@
 import { BlockVolume } from "@minecraft/server";
+import { addOres, AIR, carve, COAL, DIAMOND, DIRT, GOLD, GRASS, GRAVEL, IRON, LAVA, STONE, WATER } from "./infdevCarver.js";
 import { JavaRandom } from "./javaRandom.js";
 
 /*
@@ -12,6 +13,13 @@ const AREA = 32, CELLS = AREA * 4, STEP = 16;
 const SCALE_LIMIT = -512;
 /** The scale noise changes slowly. Nothing within one step of a point above this can be below the limit. */
 const COARSE_LIMIT = -350;
+
+/** @type {Record<number, string>} */
+const NAMES = {
+  [AIR]: "minecraft:air", [STONE]: "minecraft:stone", [GRASS]: "minecraft:grass_block", [DIRT]: "minecraft:dirt", [WATER]: "minecraft:water",
+  [LAVA]: "minecraft:lava", [GRAVEL]: "minecraft:gravel", [GOLD]: "minecraft:gold_ore", [IRON]: "minecraft:iron_ore", [COAL]: "minecraft:coal_ore",
+  [DIAMOND]: "minecraft:diamond_ore",
+};
 
 const lerp = (t, a, b) => a + t * (b - a);
 const fade = (t) => t * t * t * (t * (t * 6 - 15) + 10);
@@ -104,6 +112,7 @@ function falloff(scaleNoise, depthNoise) {
 
 export class InfdevTerrain {
   constructor(seed) {
+    this.seed = seed;
     const random = new JavaRandom(seed);
     this.low = octaves(random, 16);
     this.high = octaves(random, 16);
@@ -113,6 +122,7 @@ export class InfdevTerrain {
     this.depth = octaves(random, 16);
     this.areas = new Map();
     this.inverted = new Map();
+    this.kinds = new Map();
   }
 
   scaleGrid(x, z, size) {
@@ -174,22 +184,56 @@ export class InfdevTerrain {
     return cells;
   }
 
+  /**
+   * From 24 to 30 June 2010 there was no water below monoliths: the bedrock was pulled up to the ground, with nothing but the
+   * void under it. Those are a quarter of all here, always whole ones, so this has to look at all cells of one.
+   */
+  * isOverVoid(cellX, cellZ) {
+    const known = this.kinds.get(`${cellX},${cellZ}`);
+    if (known !== undefined) return known;
+    const open = [[cellX, cellZ]], seen = new Set([`${cellX},${cellZ}`]);
+    let minX = cellX, minZ = cellZ;
+    for (let i = 0; i < open.length; i++) {
+      const [x, z] = open[i];
+      minX = Math.min(minX, x);
+      minZ = Math.min(minZ, z);
+      for (let nx = x - 1; nx <= x + 1; nx++) {
+        for (let nz = z - 1; nz <= z + 1; nz++) {
+          const key = `${nx},${nz}`;
+          if (seen.has(key) || !this.isInverted(nx, nz)) continue;
+          seen.add(key);
+          open.push([nx, nz]);
+        }
+      }
+      if (i % 16 === 15) yield;
+    }
+    const overVoid = JavaRandom.forArea(this.seed, minX, minZ, 20100624).nextInt(4) === 0;
+    for (const key of seen) this.kinds.set(key, overVoid);
+    return overVoid;
+  }
+
   /** Copies the monoliths of a chunk into the world. The terrain between the corners of a cell belongs to all four. */
   * place(dimension, chunkX, chunkZ, toX = chunkX, toZ = chunkZ) {
     const cells = yield* this.cellsIn(Math.floor(chunkX / AREA), Math.floor(chunkZ / AREA));
     if (cells.size === 0) return false;
+    /** @type {[number, number, boolean][]} */
     const touched = [];
     for (let cx = 0; cx < 4; cx++) {
       for (let cz = 0; cz < 4; cz++) {
         const x = chunkX * 4 + cx, z = chunkZ * 4 + cz;
-        if (this.isInverted(x, z) || this.isInverted(x + 1, z) || this.isInverted(x, z + 1) || this.isInverted(x + 1, z + 1)) touched.push([cx, cz]);
+        const corner = [[x, z], [x + 1, z], [x, z + 1], [x + 1, z + 1]].find(([i, j]) => this.isInverted(i, j));
+        if (corner) touched.push([cx, cz, yield* this.isOverVoid(corner[0], corner[1])]);
       }
     }
     if (touched.length === 0) return false;
     const density = yield* this.density(chunkX, chunkZ);
-    for (const [cx, cz] of touched) {
+    const blocks = yield* chunkBlocks(this.seed, chunkX, chunkZ, density);
+    for (const [cx, cz, overVoid] of touched) {
       for (let dx = 0; dx < 4; dx++) {
-        for (let dz = 0; dz < 4; dz++) placeColumn(dimension, toX * 16 + cx * 4 + dx, toZ * 16 + cz * 4 + dz, solidColumn(density, cx, cz, dx / 4, dz / 4));
+        for (let dz = 0; dz < 4; dz++) {
+          const x = cx * 4 + dx, z = cz * 4 + dz;
+          placeColumn(dimension, toX * 16 + x, toZ * 16 + z, blocks, x << 11 | z << 7, overVoid);
+        }
       }
       yield;
     }
@@ -209,27 +253,43 @@ export function solidColumn(density, cx, cz, tx, tz) {
   return solid;
 }
 
-function placeColumn(dimension, x, z, solid) {
-  let soil = 0, covered = false, last = "", top = HEIGHT - 1;
-  const flush = (bottom) => {
-    if (last) dimension.fillBlocks(new BlockVolume({ x, y: bottom, z }, { x, y: top, z }), last);
-  };
-  for (let y = HEIGHT - 1; y >= 0; y--) {
-    let block;
-    if (!solid[y]) {
-      block = y < SEA_LEVEL ? "minecraft:water" : "minecraft:air";
-      covered = false;
-    } else {
-      if (!covered) soil = 4;
-      covered = true;
-      if (soil === 4) block = y >= SEA_LEVEL - 1 ? "minecraft:grass_block" : "minecraft:dirt";
-      else block = soil > 0 ? "minecraft:dirt" : "minecraft:stone";
-      soil--;
+/** The chunk as that version made it, with its soil, caves and ores. */
+export function* chunkBlocks(seed, chunkX, chunkZ, density) {
+  const blocks = new Uint8Array(16 * 16 * HEIGHT);
+  for (let x = 0; x < 16; x++) {
+    for (let z = 0; z < 16; z++) {
+      const solid = solidColumn(density, x >> 2, z >> 2, (x & 3) / 4, (z & 3) / 4), column = x << 11 | z << 7;
+      let soil = 0;
+      for (let y = HEIGHT - 1; y >= 0; y--) {
+        if (!solid[y]) {
+          blocks[column | y] = y < SEA_LEVEL ? WATER : AIR;
+          soil = 4;
+          continue;
+        }
+        const top = y === HEIGHT - 1 || !solid[y + 1];
+        blocks[column | y] = top && y >= SEA_LEVEL - 1 ? GRASS : soil <= 0 && y < HEIGHT - 4 ? STONE : DIRT;
+        soil--;
+      }
     }
-    if (block === last) continue;
-    flush(y + 1);
-    last = block;
-    top = y;
+    if (x % 4 === 3) yield;
   }
-  flush(0);
+  yield* carve(seed, chunkX, chunkZ, blocks, false);
+  yield* addOres(chunkX, chunkZ, blocks);
+  return blocks;
+}
+
+function placeColumn(dimension, x, z, blocks, column, overVoid) {
+  const fill = (from, to, block) => dimension.fillBlocks(new BlockVolume({ x, y: from, z }, { x, y: to, z }), block);
+  const floor = overVoid ? SEA_LEVEL : 0;
+  for (let y = HEIGHT - 1, top = y; y >= floor; y--) {
+    if (y > floor && blocks[column | y - 1] === blocks[column | y]) continue;
+    fill(y, top, NAMES[blocks[column | y]]);
+    top = y - 1;
+  }
+  if (!overVoid) return;
+  // Bedrock has the same ragged edge as at the bottom of the world, so here and there one can look through it.
+  const upper = Math.random() < 1 / 3, lower = Math.random() < 5 / 6;
+  fill(dimension.heightRange.min, floor - 1, "minecraft:air");
+  if (upper) fill(floor - 1, floor - 1, "minecraft:bedrock");
+  if (lower) fill(floor - 2, floor - 2, "minecraft:bedrock");
 }

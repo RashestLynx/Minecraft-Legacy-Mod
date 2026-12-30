@@ -32,7 +32,7 @@ Open the `.mcaddon` file with Minecraft, then turn on "Legacy Structures" under 
 - **New worlds only.** In a world that already exists nothing is built until you run `/legacystructures:generate true`, because
   structures could end up on top of your buildings.
 - `/legacystructures:locate <name>` finds the nearest one, `/legacystructures:place <name>` builds one where you stand. Both need cheats.
-  `brick_pyramid` and `monolith` can only be located.
+  The pyramids and monoliths can only be located.
 - Structures appear in chunks near a player a moment after the chunks load, so sometimes you can see them being built.
   Large ones, such as ancient cities, are only finished once you have walked around in them, or with a higher simulation distance.
 - `/legacystructures:locate` can take up to about 20 seconds for what is deep below the ground, because it looks at the real place first.
@@ -70,7 +70,10 @@ converts them. The jar itself does not contain any of them. They end up in `lega
 | Starting house, with its chests | January/February 2010 | at the spawn of new worlds |
 | Obsidian walls along X=0 and Z=0 | Infdev 20100227 | – |
 | Brick pyramid | Infdev 20100227 | `legacystructures:brick_pyramid` |
-| Monolith | Infdev 20100618 terrain generator | `legacystructures:monolith` |
+| Brick pyramid, cut off flat at the build limit, with a 1x1 hole in the middle | the first Infdev 20100227, for 19 minutes | `legacystructures:cut_off_pyramid` |
+| Brick pyramid with caves through it | Infdev 20100325, for two days | `legacystructures:cave_pyramid` |
+| Monolith, with the caves and ores of that version | Infdev 20100618 terrain generator | `legacystructures:monolith` |
+| Monolith over the void | Infdev 20100624, for six days | `legacystructures:void_monolith` |
 | First villages, grass and desert | Beta 1.8, 1.2 | `old_village`, `old_desert_village` |
 | Villages of 1.10 to 1.13, including the overrun ones | 1.10 – 1.13.2 | `village_plains_1_13`, `village_desert_1_13`, `village_savanna_1_13`, `village_taiga_1_13` |
 | First drafts of today's villages * | 18w48a, 18w50a | `village_plains_18w48a`, `village_desert_18w50a`, `village_savanna_18w50a`, `village_snowy_18w50a`, `village_taiga_18w50a` |
@@ -117,7 +120,8 @@ These follow the original rules, taken from the old versions' code or data:
 | Structure | Rule |
 |---|---|
 | Brick pyramid | One per 1024x1024 blocks, only where X and Z are both positive. The same places in every world, the first is at 502, 553 |
-| Monolith | Where the 2010 terrain generator goes wrong for the seed of the world, about one per 12,000x12,000 blocks |
+| Which kind of pyramid | About 1 in 4 has caves and 1 in 7 is cut off, always the same ones, never the first. The original only had one kind at a time, so this is made up |
+| Monolith | Where the 2010 terrain generator goes wrong for the seed of the world, about one per 12,000x12,000 blocks. 1 in 4 is over the void, which is made up too |
 | Obsidian walls | X=0 and Z=0 |
 | First villages | One try per 32x32 chunks, plains and desert |
 | Surface stronghold | Three per world, about 640 to 1152 blocks from the middle (rule of Beta 1.8) |
@@ -151,7 +155,7 @@ Because the original rules know nothing about today's structures, some can overl
 | `obsidianWalls`, `glassPillars`, `monsterHouses`, `lunarBases` | `true` or `false` |
 | `oldEndSpikes` | `outer_islands`, `everywhere` (also around the dragon) or `none` |
 | `downloadOriginals` | `false` to do without the structures marked with * |
-| `disabledStructures` | A list of names from the table above, for example `["old_village", "trial_chambers_23w45a"]`. Also `legacy_end_city`, `old_igloo`, `quartz_fossil`, `tuff_geode`, `dirty_ice_ball`, `space_igloo` |
+| `disabledStructures` | A list of names from the table above, for example `["old_village", "trial_chambers_23w45a"]`. Without `cut_off_pyramid`, `cave_pyramid` or `void_monolith` the normal kind stands there. Also `legacy_end_city`, `old_igloo`, `quartz_fossil`, `tuff_geode`, `dirty_ice_ball`, `space_igloo` |
 
 ## What is not exactly the original
 
@@ -159,7 +163,11 @@ Because the original rules know nothing about today's structures, some can overl
   (github.com/DieGo367/NetherReactor).
 - Starting house, obsidian walls and brick pyramids: rebuilt from blueprints and descriptions on the Minecraft Wiki, those versions are not
   available from Mojang. The house's stacks were 99 or 100 items, here they are 99. Cloth is the closest wool.
-- The very first brick pyramids were cut off at the height limit for a few hours. Only the finished ones are here.
+- Cut-off brick pyramids: their size is worked out, not measured. They were made for a world of 256 blocks and cut at 128, so the roof is
+  257 blocks wide.
+- Brick pyramids with caves: the caves come from the code of Infdev 20100618, the oldest version Mojang still offers. The ones of March may have been different.
+- Monoliths over the void: built from their description on the Minecraft Wiki (no water, bedrock raised to the ground, the void below).
+  **You can fall out of the world there.**
 - Nether Reactor: Pocket Edition 0.5.0 had a spire made of obsidian for one version. Nobody recorded its blocks, so only the later one is here.
 - Hub: its rooms came from keys, so every hub looked different. The rooms are the original files, how they are joined is new.
 - Blocks and items that no longer exist are replaced by the closest ones, for example in the hub.

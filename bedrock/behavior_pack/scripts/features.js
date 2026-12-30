@@ -1,6 +1,7 @@
 import { BlockPermutation, BlockVolume, world } from "@minecraft/server";
 import { LAYOUTS, LUNAR_POD } from "./data.js";
 import { at, fillOnly, groundAt, isOpen, isSolid } from "./ground.js";
+import { AIR, carve, STONE } from "./infdevCarver.js";
 import { JavaRandom } from "./javaRandom.js";
 import { InfdevTerrain } from "./monoliths.js";
 import { fillWithLoot, placePiece } from "./pieces.js";
@@ -8,6 +9,13 @@ import { fillWithLoot, placePiece } from "./pieces.js";
 /* What every single chunk gets: walls, pyramids, monoliths, monster houses, fossils, glass pillars and lunar pods. */
 
 const TOP = 127;
+/**
+ * What pyramids looked like in different versions: how high they would go without the build limit, and whether caves run through them.
+ * The very first ones, which lasted 19 minutes, were made for a world of 256 blocks, but cut off at 128, with a hole in the middle.
+ * In March 2010 the new caves went through everything, pyramids too.
+ * @type {Record<string, {peak: number, caves?: boolean, hole?: boolean}>}
+ */
+const PYRAMIDS = { brick_pyramid: { peak: 127 }, cut_off_pyramid: { peak: 255, hole: true }, cave_pyramid: { peak: 127, caves: true } };
 const PYRAMID_REPLACES = ["minecraft:air", "minecraft:water", "minecraft:flowing_water", "minecraft:lava", "minecraft:flowing_lava", "minecraft:short_grass",
   "minecraft:tall_grass", "minecraft:fern", "minecraft:large_fern", "minecraft:snow_layer", "minecraft:vine", "minecraft:deadbush", "minecraft:seagrass",
   "minecraft:kelp", "minecraft:short_dry_grass", "minecraft:tall_dry_grass", "minecraft:bush", "minecraft:leaf_litter", "minecraft:glow_lichen"];
@@ -38,6 +46,15 @@ export function pyramidCentre(areaX, areaZ) {
   return centre;
 }
 
+/** Which pyramid stands in an area. The original had only one kind at a time, so this rule is made up. The first is always a finished one. */
+export function pyramidKind(areaX, areaZ) {
+  if (areaX === 0 && areaZ === 0) return "brick_pyramid";
+  const roll = JavaRandom.forArea(0n, areaX, areaZ, 20100227).nextInt(4), { x, z } = pyramidCentre(areaX, areaZ);
+  // Not where it would reach into the next area.
+  if (roll === 0 && (x & 1023) >= 256 && (z & 1023) >= 256) return "cut_off_pyramid";
+  return roll === 1 ? "cave_pyramid" : "brick_pyramid";
+}
+
 /** Everything for a chunk whose neighbours are loaded too. */
 export function* placeFeatures(dimension, seed, chunkX, chunkZ) {
   const random = JavaRandom.forChunk(seed + 20100227n, chunkX, chunkZ);
@@ -56,9 +73,12 @@ export function* placeFeatures(dimension, seed, chunkX, chunkZ) {
   if (chunkZ === 0) yield* placeWall(dimension, chunkX, chunkZ, true);
   if (chunkX === 0) yield* placeWall(dimension, chunkX, chunkZ, false);
   if (chunkX >= 0 && chunkZ >= 0) {
-    // Pyramids stay inside of their area.
-    const centre = pyramidCentre(chunkX >> 6, chunkZ >> 6);
-    if (Math.abs(chunkX * 16 + 7.5 - centre.x) < TOP + 9 && Math.abs(chunkZ * 16 + 7.5 - centre.z) < TOP + 9) yield* placePyramid(dimension, chunkX, chunkZ, centre);
+    // Pyramids stay inside of their area. The large ones end at a height of 47, below the ground and most of the sea.
+    const centre = pyramidCentre(chunkX >> 6, chunkZ >> 6), kind = PYRAMIDS[pyramidKind(chunkX >> 6, chunkZ >> 6)];
+    if (Math.max(Math.abs(chunkX * 16 + 7.5 - centre.x), Math.abs(chunkZ * 16 + 7.5 - centre.z)) < kind.peak - (kind.hole ? 47 : 0) + 9) {
+      if (kind.caves) yield* placeCavePyramid(dimension, seed, chunkX, chunkZ, centre);
+      else yield* placePyramid(dimension, chunkX, chunkZ, centre, kind);
+    }
   }
   yield* terrainOf(seed).place(dimension, chunkX, chunkZ);
   yield;
@@ -116,18 +136,42 @@ function* placeSulfurSpring(dimension, random, x, z) {
   yield* placePiece(dimension, part[0], x - (part[4] >> 1), ground - 2, z - (part[5] >> 1));
 }
 
-function* placePyramid(dimension, chunkX, chunkZ, centre) {
+function* placePyramid(dimension, chunkX, chunkZ, centre, kind) {
+  const { peak, hole = false } = kind;
   const minX = chunkX * 16, minZ = chunkZ * 16, maxX = minX + 15, maxZ = minZ + 15;
+  const hasMiddle = hole && centre.x >> 4 === chunkX && centre.z >> 4 === chunkZ;
+  const own = hasMiddle ? Array.from({ length: TOP + 1 }, (_, y) => dimension.getBlock(at(centre.x, y, centre.z))?.permutation) : [];
   const farthest = Math.max(Math.abs(minX - centre.x), Math.abs(maxX - centre.x), Math.abs(minZ - centre.z), Math.abs(maxZ - centre.z));
-  const whole = TOP - farthest;
+  const whole = Math.min(peak - farthest, TOP);
+  // One fill can not be larger than 32768 blocks, which is a whole chunk with this height.
   if (whole >= 0) fillOnly(dimension, at(minX, 0, minZ), at(maxX, whole, maxZ), "minecraft:brick_block", PYRAMID_REPLACES);
   for (let y = Math.max(whole + 1, 0); y <= TOP; y++) {
-    const radius = TOP - y;
+    const radius = peak - y;
     const from = at(Math.max(minX, centre.x - radius), y, Math.max(minZ, centre.z - radius));
     const to = at(Math.min(maxX, centre.x + radius), y, Math.min(maxZ, centre.z + radius));
     if (from.x > to.x || from.z > to.z) break;
     fillOnly(dimension, from, to, "minecraft:brick_block", PYRAMID_REPLACES);
     if (y % 8 === 0) yield;
+  }
+  // The very middle stays what it was.
+  own.forEach((permutation, y) => permutation && dimension.setBlockPermutation(at(centre.x, y, centre.z), permutation));
+}
+
+/** Where there would have been a cave everything stays what it was. */
+function* placeCavePyramid(dimension, seed, chunkX, chunkZ, centre) {
+  const caves = new Uint8Array(16 * 16 * 128).fill(STONE);
+  yield* carve(seed, chunkX, chunkZ, caves, true);
+  for (let dx = 0; dx < 16; dx++) {
+    for (let dz = 0; dz < 16; dz++) {
+      const x = chunkX * 16 + dx, z = chunkZ * 16 + dz, column = dx << 11 | dz << 7;
+      let from = 0;
+      for (let y = 0, top = TOP - Math.max(Math.abs(x - centre.x), Math.abs(z - centre.z)); y <= top + 1; y++) {
+        if (y <= top && caves[column | y] !== AIR) continue;
+        if (from < y) fillOnly(dimension, at(x, from, z), at(x, y - 1, z), "minecraft:brick_block", PYRAMID_REPLACES);
+        from = y + 1;
+      }
+    }
+    yield;
   }
 }
 

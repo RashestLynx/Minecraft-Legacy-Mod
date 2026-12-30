@@ -6,8 +6,10 @@ import java.util.HashSet;
 import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Map;
+import java.util.Random;
 import java.util.Set;
 import java.util.concurrent.ConcurrentHashMap;
+import legacystructures.Config;
 import net.minecraft.world.level.ChunkPos;
 
 /** Finds the monoliths that {@link InfdevTerrain} makes for a seed. */
@@ -27,8 +29,16 @@ public final class Monoliths {
 	private record Area(long seed, int x, int z) {
 	}
 
-	/** A monolith or a part of one, in noise cells of four blocks. */
-	public record Site(long seed, int minX, int maxX, int minZ, int maxZ) {
+	/**
+	 * A monolith or a part of one, in noise cells of four blocks.
+	 *
+	 * @param odd one of the quarter of all monoliths that are over the void, if those are not turned off
+	 */
+	public record Site(long seed, int minX, int maxX, int minZ, int maxZ, boolean odd) {
+		public boolean overVoid() {
+			return odd && Config.get().isEnabled("void_monolith");
+		}
+
 		int width() {
 			return (maxX - minX + 2) * 4;
 		}
@@ -57,13 +67,17 @@ public final class Monoliths {
 		return TERRAIN.computeIfAbsent(seed, InfdevTerrain::new);
 	}
 
-	/** The monoliths with their centre in this chunk. Small ones can be right next to each other. */
-	public static List<Site> at(long seed, int chunkX, int chunkZ) {
-		return inArea(seed, chunkX, chunkZ).stream().filter(site -> site.chunk().x() == chunkX && site.chunk().z() == chunkZ).toList();
+	/** The monoliths of one kind with their centre in this chunk. Small ones can be right next to each other. */
+	public static List<Site> at(long seed, int chunkX, int chunkZ, boolean overVoid) {
+		return inArea(seed, chunkX, chunkZ, overVoid).stream().filter(site -> site.chunk().x() == chunkX && site.chunk().z() == chunkZ).toList();
 	}
 
-	/** All monoliths with their centre in the same area as the chunk. */
-	public static List<Site> inArea(long seed, int chunkX, int chunkZ) {
+	/** All monoliths of one kind with their centre in the same area as the chunk. */
+	public static List<Site> inArea(long seed, int chunkX, int chunkZ, boolean overVoid) {
+		return inArea(seed, chunkX, chunkZ).stream().filter(site -> site.overVoid() == overVoid).toList();
+	}
+
+	private static List<Site> inArea(long seed, int chunkX, int chunkZ) {
 		Area area = new Area(seed, Math.floorDiv(chunkX, AREA), Math.floorDiv(chunkZ, AREA));
 		List<Site> sites = AREAS.get(area);
 		if (sites == null) {
@@ -123,13 +137,15 @@ public final class Monoliths {
 				}
 			}
 		}
+		// All parts of a monolith are of the same kind.
+		boolean odd = new Random(minX * 341873128712L + minZ * 132897987541L + seed + 20100624L).nextInt(4) == 0;
 		int width = maxX - minX + 1, depth = maxZ - minZ + 1;
 		int partsX = Math.ceilDiv(width, MAX_PART), partsZ = Math.ceilDiv(depth, MAX_PART);
 		Set<Site> parts = new LinkedHashSet<>();
 		for (long cell : cells) {
 			int i = (ChunkPos.getX(cell) - minX) * partsX / width, j = (ChunkPos.getZ(cell) - minZ) * partsZ / depth;
 			parts.add(new Site(seed, minX + Math.ceilDiv(i * width, partsX), minX + Math.ceilDiv((i + 1) * width, partsX) - 1,
-					minZ + Math.ceilDiv(j * depth, partsZ), minZ + Math.ceilDiv((j + 1) * depth, partsZ) - 1));
+					minZ + Math.ceilDiv(j * depth, partsZ), minZ + Math.ceilDiv((j + 1) * depth, partsZ) - 1, odd));
 		}
 		return List.copyOf(parts);
 	}

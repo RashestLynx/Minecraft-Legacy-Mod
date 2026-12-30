@@ -1,0 +1,12 @@
+{
+  "placement": {
+    "type": "legacystructures:infdev_pyramids",
+    "kind": "cut_off_pyramid"
+  },
+  "structures": [
+    {
+      "structure": "legacystructures:cut_off_pyramid",
+      "weight": 1
+    }
+  ]
+}

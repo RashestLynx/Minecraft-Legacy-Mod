@@ -20,7 +20,7 @@ system.beforeEvents.startup.subscribe((event) => {
   registerDimensions(event.dimensionRegistry);
   const names = Object.keys(LAYOUTS).filter((name) => optionFor(name));
   event.customCommandRegistry.registerEnum("legacystructures:structure", names);
-  event.customCommandRegistry.registerEnum("legacystructures:findable", [...names, "brick_pyramid", "monolith"]);
+  event.customCommandRegistry.registerEnum("legacystructures:findable", [...names, "brick_pyramid", "cut_off_pyramid", "cave_pyramid", "monolith", "void_monolith"]);
   event.customCommandRegistry.registerCommand({
     name: "legacystructures:place",
     description: "Builds an old structure where you are.",
