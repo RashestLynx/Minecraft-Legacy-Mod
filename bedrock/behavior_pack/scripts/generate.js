@@ -2,6 +2,7 @@ import { system, world } from "@minecraft/server";
 import { DIMENSIONS, placeBookChunk } from "./books.js";
 import { placeFeatures } from "./features.js";
 import { isAreaLoaded } from "./ground.js";
+import { inStoneWall } from "./stoneWall.js";
 import { findParts, findPlacedParts } from "./structures.js";
 
 /** How far around players to look, in chunks. Only chunks that are loaded can be changed. */
@@ -44,7 +45,10 @@ export function findWork(dimension, chunkX, chunkZ, natural = true) {
   const seed = BigInt(world.seed);
   const work = findPlacedParts(dimension, chunkX, chunkZ, RANGE);
   const book = DIMENSIONS.includes(dimension.id);
-  if (natural && NATURAL.has(dimension.id)) work.push(...findParts(dimension, seed, chunkX, chunkZ, RANGE));
+  if (natural && NATURAL.has(dimension.id)) {
+    const parts = findParts(dimension, seed, chunkX, chunkZ, RANGE);
+    work.push(...dimension.id === "minecraft:overworld" ? parts.filter(({ box: [x, z] }) => !inStoneWall(x >> 4, z >> 4)) : parts);
+  }
   if (natural && dimension.id !== "minecraft:nether" || book) {
     const range = book ? 6 : RANGE;
     for (let x = chunkX - range; x <= chunkX + range; x++) {

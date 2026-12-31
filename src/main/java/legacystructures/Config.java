@@ -23,6 +23,8 @@ public final class Config {
 	/** Whether the mossy cobblestone house has its chests, including 54 stacks of TNT. */
 	public boolean startingHouseChests = true;
 	public boolean obsidianWalls = true;
+	/** How far away the wall of stone from Infdev 20100227 starts, in blocks. 0 for none. It was at 33554432, but the world ends before that. */
+	public int stoneWallDistance = 1048576;
 	public boolean glassPillars = true;
 	public boolean monsterHouses = true;
 	public boolean lunarBases = true;

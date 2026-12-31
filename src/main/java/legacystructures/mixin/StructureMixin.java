@@ -2,6 +2,7 @@ package legacystructures.mixin;
 
 import legacystructures.Config;
 import legacystructures.LegacyStructures;
+import legacystructures.world.StoneWall;
 import net.minecraft.core.Holder;
 import net.minecraft.core.HolderGetter;
 import net.minecraft.resources.Identifier;
@@ -34,5 +35,7 @@ abstract class StructureMixin {
 			CallbackInfoReturnable<StructureStart> info) {
 		Identifier id = structure.unwrapKey().map(ResourceKey::identifier).orElse(null);
 		if (id != null && id.getNamespace().equals(LegacyStructures.ID) && !Config.get().isEnabled(id.getPath())) info.setReturnValue(null);
+		// Nothing stands inside of the stone wall, so /locate should not find anything there.
+		else if (StoneWall.contains(dimension, generator, chunk.x(), chunk.z())) info.setReturnValue(null);
 	}
 }

@@ -5,6 +5,7 @@ import { AIR, carve, STONE } from "./infdevCarver.js";
 import { JavaRandom } from "./javaRandom.js";
 import { InfdevTerrain } from "./monoliths.js";
 import { fillWithLoot, placePiece } from "./pieces.js";
+import { inStoneWall, placeStoneWall } from "./stoneWall.js";
 
 /* What every single chunk gets: walls, pyramids, monoliths, monster houses, fossils, glass pillars and lunar pods. */
 
@@ -70,6 +71,10 @@ export function* placeFeatures(dimension, seed, chunkX, chunkZ) {
     return;
   }
   if (dimension.id !== "minecraft:overworld") return;
+  if (inStoneWall(chunkX, chunkZ)) {
+    yield* placeStoneWall(dimension, chunkX, chunkZ);
+    return;
+  }
   if (chunkZ === 0) yield* placeWall(dimension, chunkX, chunkZ, true);
   if (chunkX === 0) yield* placeWall(dimension, chunkX, chunkZ, false);
   if (chunkX >= 0 && chunkZ >= 0) {

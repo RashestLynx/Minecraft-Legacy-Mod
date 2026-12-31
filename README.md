@@ -10,13 +10,16 @@ Brings back structures Mojang removed or changed. For Minecraft Java Edition (Fa
 
 | Edition | Download | For |
 |---|---|---|
-| **Java** | **[legacy-structures-1.3.1.jar](https://github.com/RashestLynx/Minecraft-Legacy-Mod/raw/main/downloads/legacy-structures-1.3.1.jar)** | Minecraft 26.4.1 with [Fabric Loader](https://fabricmc.net/use/installer/) and [Fabric API](https://modrinth.com/mod/fabric-api) |
-| **Bedrock** | **[legacy-structures-bedrock-full-1.2.1.mcaddon](https://github.com/RashestLynx/Minecraft-Legacy-Mod/raw/main/downloads/legacy-structures-bedrock-full-1.2.1.mcaddon)** | Minecraft 1.26.70 or newer |
+| **Java** | **[legacy-structures-1.4.0.jar](https://github.com/RashestLynx/Minecraft-Legacy-Mod/raw/main/downloads/legacy-structures-1.4.0.jar)** | Minecraft 26.4.1 with [Fabric Loader](https://fabricmc.net/use/installer/) and [Fabric API](https://modrinth.com/mod/fabric-api) |
+| **Bedrock** | **[legacy-structures-bedrock-full-1.3.0.mcaddon](https://github.com/RashestLynx/Minecraft-Legacy-Mod/raw/main/downloads/legacy-structures-bedrock-full-1.3.0.mcaddon)** | Minecraft 1.26.70 or newer |
 
 The Bedrock download has every structure of the Java version. There is also a
-[smaller one without Mojang's own files](https://github.com/RashestLynx/Minecraft-Legacy-Mod/raw/main/downloads/legacy-structures-bedrock-1.2.1.mcaddon). Install only one of the two.
+[smaller one without Mojang's own files](https://github.com/RashestLynx/Minecraft-Legacy-Mod/raw/main/downloads/legacy-structures-bedrock-1.3.0.mcaddon). Install only one of the two.
 
 ## What's new
+
+**Java 1.4.0 and Bedrock 1.3.0:** the stone wall of 2010, the first Far Lands. Go to X or Z 1,048,576 (or -1,048,576), and from there on
+everything is solid stone up to the old build limit. Where the obsidian walls reach it, they go up its side.
 
 - **Java 1.3.1:** `/place` no longer freezes the game when you place a brick pyramid. The cut-off pyramid froze it for 14 to 23 seconds. Now it is built bit by bit while you keep playing.
 - **Bedrock 1.2.1:** the pack shows its version in its name, so you can tell it apart from an older one. Brick pyramids no longer leave loose sand and gravel lying on their roof.
@@ -84,6 +87,7 @@ converts them. The jar itself does not contain any of them. They end up in `lega
 |---|---|---|
 | Starting house, with its chests | January/February 2010 | at the spawn of new worlds |
 | Obsidian walls along X=0 and Z=0 | Infdev 20100227 | – |
+| Stone wall, the first Far Lands | Infdev 20100227 to 20100325 | past X or Z ±1,048,576 |
 | Brick pyramid | Infdev 20100227 | `legacystructures:brick_pyramid` |
 | Brick pyramid, cut off flat at the build limit, with a 1x1 hole in the middle | the first Infdev 20100227, for 19 minutes | `legacystructures:cut_off_pyramid` |
 | Brick pyramid with caves through it | Infdev 20100325, for two days | `legacystructures:cave_pyramid` |
@@ -138,6 +142,7 @@ These follow the original rules, taken from the old versions' code or data:
 | Which kind of pyramid | About 1 in 4 has caves and 1 in 7 is cut off, always the same ones, never the first. The original only had one kind at a time, so this is made up |
 | Monolith | Where the 2010 terrain generator goes wrong for the seed of the world, about one per 12,000x12,000 blocks. 1 in 4 is over the void, which is made up too |
 | Obsidian walls | X=0 and Z=0 |
+| Stone wall | Everything past X or Z ±1,048,576. The original started at 33,554,432, but today's worlds end at 30 million, so this distance is made up |
 | First villages | One try per 32x32 chunks, plains and desert |
 | Surface stronghold | Three per world, about 640 to 1152 blocks from the middle (rule of Beta 1.8) |
 | Villages of 1.10 to 1.13 | One try per 34x34 chunks, not next to one of today's villages. 1 in 50 is overrun |
@@ -168,6 +173,7 @@ Because the original rules know nothing about today's structures, some can overl
 | `startingHouse` | `mossy_cobblestone`, `planks` or `none`. Or a version, for the house with the chests of that day: `20100124-2119`, `20100124-2310`, `20100125`, `20100128` (the fullest, same as `mossy_cobblestone`), `20100129` (empty chests), `20100130` (no chests) |
 | `startingHouseChests` | `false` for a house without chests |
 | `obsidianWalls`, `glassPillars`, `monsterHouses`, `lunarBases` | `true` or `false` |
+| `stoneWallDistance` | How far away the stone wall starts, in blocks, `1048576` if you don't change it. `0` for none |
 | `oldEndSpikes` | `outer_islands`, `everywhere` (also around the dragon) or `none` |
 | `downloadOriginals` | `false` to do without the structures marked with * |
 | `disabledStructures` | A list of names from the table above, for example `["old_village", "trial_chambers_23w45a"]`. Without `cut_off_pyramid`, `cave_pyramid` or `void_monolith` the normal kind stands there. Also `legacy_end_city`, `old_igloo`, `quartz_fossil`, `tuff_geode`, `dirty_ice_ball`, `space_igloo` |
@@ -178,6 +184,9 @@ Because the original rules know nothing about today's structures, some can overl
   (github.com/DieGo367/NetherReactor).
 - Starting house, obsidian walls and brick pyramids: rebuilt from blueprints and descriptions on the Minecraft Wiki, those versions are not
   available from Mojang. The house's stacks were 99 or 100 items, here they are 99. Cloth is the closest wool.
+- Stone wall: 32 times closer than the original. In some old worlds its side had ridges like a radiator, here it is always smooth.
+  Nothing else generates in it, and there are no mountains above it.
+  In Bedrock it only builds within a few chunks of you, so come close to see it.
 - Cut-off brick pyramids: their size is worked out, not measured. They were made for a world of 256 blocks and cut at 128, so the roof is
   257 blocks wide.
 - Brick pyramids with caves: the caves come from the code of Infdev 20100618, the oldest version Mojang still offers. The ones of March may have been different.
