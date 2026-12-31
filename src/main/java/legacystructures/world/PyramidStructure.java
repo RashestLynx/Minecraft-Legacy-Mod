@@ -6,15 +6,18 @@ import java.util.Arrays;
 import java.util.Optional;
 import legacystructures.Config;
 import legacystructures.LegacyStructures;
+import legacystructures.Scheduler;
 import legacystructures.monolith.InfdevCarver;
 import legacystructures.placement.InfdevPyramidPlacement;
 import legacystructures.placement.InfdevPyramidPlacement.Kind;
 import net.minecraft.core.BlockPos;
 import net.minecraft.nbt.CompoundTag;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.StructureManager;
 import net.minecraft.world.level.WorldGenLevel;
+import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.chunk.ChunkGenerator;
@@ -113,6 +116,12 @@ public class PyramidStructure extends Structure {
 		@Override
 		public void postProcess(WorldGenLevel level, StructureManager structures, ChunkGenerator generator, RandomSource random,
 				BoundingBox chunk, ChunkPos chunkPos, BlockPos reference) {
+			// With /place this is the real world, and all the chunks at once would freeze it for many seconds.
+			if (level instanceof ServerLevel) Scheduler.build(() -> build(level, chunk, Block.UPDATE_CLIENTS | Block.UPDATE_KNOWN_SHAPE));
+			else build(level, chunk, Block.UPDATE_CLIENTS);
+		}
+
+		private void build(WorldGenLevel level, BoundingBox chunk, int flags) {
 			BlockState bricks = Blocks.BRICKS.defaultBlockState();
 			BlockPos.MutableBlockPos pos = new BlockPos.MutableBlockPos();
 			byte[] caves = null;
@@ -132,7 +141,7 @@ public class PyramidStructure extends Structure {
 					for (int y = top; y >= boundingBox.minY(); y--) {
 						if (caves != null && caves[(x & 15) << 11 | (z & 15) << 7 | y] == InfdevCarver.AIR) continue;
 						BlockState state = level.getBlockState(pos.set(x, y, z));
-						if (state.isAir() || !state.getFluidState().isEmpty() || state.canBeReplaced()) level.setBlock(pos, bricks, 2);
+						if (state.isAir() || !state.getFluidState().isEmpty() || state.canBeReplaced()) level.setBlock(pos, bricks, flags);
 					}
 				}
 			}

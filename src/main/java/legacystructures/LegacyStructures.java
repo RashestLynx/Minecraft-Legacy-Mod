@@ -134,6 +134,7 @@ public final class LegacyStructures implements ModInitializer {
 			}
 		}
 		ServerLifecycleEvents.SERVER_STARTED.register(StartingHouse::placeInNewWorld);
+		ServerLifecycleEvents.SERVER_STOPPING.register(Scheduler::finishBuilds);
 		ServerLifecycleEvents.SERVER_STOPPED.register(server -> Scheduler.clear());
 		ServerTickEvents.END_SERVER_TICK.register(Scheduler::tick);
 	}

@@ -136,6 +136,14 @@ function* placeSulfurSpring(dimension, random, x, z) {
   yield* placePiece(dimension, part[0], x - (part[4] >> 1), ground - 2, z - (part[5] >> 1));
 }
 
+/**
+ * Bricks next to loose sand and gravel make it fall. If more bricks were placed around it on its way down, it would end up as an item
+ * on top of the pyramid. Its place is filled with bricks anyway. Has to be called again after every pause.
+ */
+function removeFalling(dimension, minX, minZ) {
+  for (const entity of dimension.getEntities({ type: "minecraft:falling_block", location: at(minX, 0, minZ), volume: at(15, TOP, 15) })) entity.remove();
+}
+
 function* placePyramid(dimension, chunkX, chunkZ, centre, kind) {
   const { peak, hole = false } = kind;
   const minX = chunkX * 16, minZ = chunkZ * 16, maxX = minX + 15, maxZ = minZ + 15;
@@ -144,6 +152,7 @@ function* placePyramid(dimension, chunkX, chunkZ, centre, kind) {
   const farthest = Math.max(Math.abs(minX - centre.x), Math.abs(maxX - centre.x), Math.abs(minZ - centre.z), Math.abs(maxZ - centre.z));
   const whole = Math.min(peak - farthest, TOP);
   // One fill can not be larger than 32768 blocks, which is a whole chunk with this height.
+  removeFalling(dimension, minX, minZ);
   if (whole >= 0) fillOnly(dimension, at(minX, 0, minZ), at(maxX, whole, maxZ), "minecraft:brick_block", PYRAMID_REPLACES);
   for (let y = Math.max(whole + 1, 0); y <= TOP; y++) {
     const radius = peak - y;
@@ -151,7 +160,10 @@ function* placePyramid(dimension, chunkX, chunkZ, centre, kind) {
     const to = at(Math.min(maxX, centre.x + radius), y, Math.min(maxZ, centre.z + radius));
     if (from.x > to.x || from.z > to.z) break;
     fillOnly(dimension, from, to, "minecraft:brick_block", PYRAMID_REPLACES);
-    if (y % 8 === 0) yield;
+    if (y % 8 === 0) {
+      yield;
+      removeFalling(dimension, minX, minZ);
+    }
   }
   // The very middle stays what it was.
   own.forEach((permutation, y) => permutation && dimension.setBlockPermutation(at(centre.x, y, centre.z), permutation));
@@ -162,6 +174,7 @@ function* placeCavePyramid(dimension, seed, chunkX, chunkZ, centre) {
   const caves = new Uint8Array(16 * 16 * 128).fill(STONE);
   yield* carve(seed, chunkX, chunkZ, caves, true);
   for (let dx = 0; dx < 16; dx++) {
+    removeFalling(dimension, chunkX * 16, chunkZ * 16);
     for (let dz = 0; dz < 16; dz++) {
       const x = chunkX * 16 + dx, z = chunkZ * 16 + dz, column = dx << 11 | dz << 7;
       let from = 0;

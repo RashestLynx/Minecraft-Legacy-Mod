@@ -10,13 +10,16 @@ Brings back structures Mojang removed or changed. For Minecraft Java Edition (Fa
 
 | Edition | Download | For |
 |---|---|---|
-| **Java** | **[legacy-structures-1.3.0.jar](https://github.com/RashestLynx/Minecraft-Legacy-Mod/raw/main/downloads/legacy-structures-1.3.0.jar)** | Minecraft 26.4.1 with [Fabric Loader](https://fabricmc.net/use/installer/) and [Fabric API](https://modrinth.com/mod/fabric-api) |
-| **Bedrock** | **[legacy-structures-bedrock-full-1.2.0.mcaddon](https://github.com/RashestLynx/Minecraft-Legacy-Mod/raw/main/downloads/legacy-structures-bedrock-full-1.2.0.mcaddon)** | Minecraft 1.26.70 or newer |
+| **Java** | **[legacy-structures-1.3.1.jar](https://github.com/RashestLynx/Minecraft-Legacy-Mod/raw/main/downloads/legacy-structures-1.3.1.jar)** | Minecraft 26.4.1 with [Fabric Loader](https://fabricmc.net/use/installer/) and [Fabric API](https://modrinth.com/mod/fabric-api) |
+| **Bedrock** | **[legacy-structures-bedrock-full-1.2.1.mcaddon](https://github.com/RashestLynx/Minecraft-Legacy-Mod/raw/main/downloads/legacy-structures-bedrock-full-1.2.1.mcaddon)** | Minecraft 1.26.70 or newer |
 
 The Bedrock download has every structure of the Java version. There is also a
-[smaller one without Mojang's own files](https://github.com/RashestLynx/Minecraft-Legacy-Mod/raw/main/downloads/legacy-structures-bedrock-1.2.0.mcaddon). Install only one of the two.
+[smaller one without Mojang's own files](https://github.com/RashestLynx/Minecraft-Legacy-Mod/raw/main/downloads/legacy-structures-bedrock-1.2.1.mcaddon). Install only one of the two.
 
 ## What's new
+
+- **Java 1.3.1:** `/place` no longer freezes the game when you place a brick pyramid. The cut-off pyramid froze it for 14 to 23 seconds. Now it is built bit by bit while you keep playing.
+- **Bedrock 1.2.1:** the pack shows its version in its name, so you can tell it apart from an older one. Brick pyramids no longer leave loose sand and gravel lying on their roof.
 
 **Java 1.3.0 and Bedrock 1.2.0:** three more structures from 2010 that Minecraft removed, in new worlds.
 
@@ -25,7 +28,7 @@ The Bedrock download has every structure of the Java version. There is also a
 - **Void monolith:** a monolith with only the void under it. You can fall out of the world there.
 - Monoliths now have the caves, ores, dirt and gravel of June 2010.
 
-The Bedrock version of these was only tested in a simulated world so far. If something is wrong, the version before it is still in
+If something is wrong, the versions before are still in
 [downloads](https://github.com/RashestLynx/Minecraft-Legacy-Mod/tree/main/downloads).
 
 Before that:
